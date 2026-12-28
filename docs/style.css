@@ -148,7 +148,6 @@ footer .wrap{display:grid}
 .bovone-group ul{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;list-style:none;margin:12px 0 6px}
 .bovone-group li a{text-decoration:underline;text-underline-offset:3px}
 .bovone-source{font-size:.875rem;color:#a60c22}
-.bovone-guide>.btn{margin-top:24px}
 @media(max-width:680px){
 .bovone-group{grid-template-columns:1fr;gap:8px;padding:20px 0}
 }

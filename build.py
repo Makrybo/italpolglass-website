@@ -195,11 +195,11 @@ bovone_groups = [
             ('ELB 10 +1', 'molatrice-rettilinea-elb-10-1'),
             ('ELB 9 +2', 'molatrice-rettilinea-elb-9-2'),
             ('ELB 12 HS', 'molatrice-rettilinea-elb-12-hs'),
-            'bovone-elb-12-100',
+            ('ELB 12 100', 'molatrice-rettilinea-elb-12-100'),
             ('ELB 14', 'molatrice-rettilinea-elb-14'),
             ('ELB 10/45', 'molatrice-rettilinea-elb-10-45'),
             ('ELB 11/45', 'molatrice-rettilinea-elb-11-45'),
-            'bovone-elb-14-45',
+            ('ELB 14/45', 'molatrice-rettilinea-elb-14-45'),
             ('ELB 17/45', 'molatrice-rettilinea-elb-17-45'),
         ],
     ),
@@ -215,7 +215,7 @@ bovone_groups = [
             ('361+2', 'bisellatrice-rettilinea-3612'),
             ('462', 'bisellatrice-rettilinea-462'),
             ('461+1', 'bisellatrice-rettilinea-4611'),
-            'bovone-471',
+            ('471', 'bisellatrice-rettilinea-vetro-471'),
         ],
     ),
     (
@@ -224,7 +224,7 @@ bovone_groups = [
         "BOVONE oferuje linie do laminowania z folią PVB oraz piece do szkła laminowanego. Dobór zależy od rodzaju laminatu, formatu tafli i wydajności produkcji.",
         ["https://bovone.com/linee-per-vetro-laminato", "https://bovone.com/forni-per-il-vetro-laminato"],
         [
-            'bovone-linia-do-laminowania-pvb',
+            ('Linia do laminowania PVB', 'linee-per-vetro-laminato'),
             ('EVATHERM', 'evatherm-forno'),
             ('HRC', 'forno-hrc'),
         ],
@@ -234,7 +234,7 @@ bovone_groups = [
         ("2024/11/Applicazioni-High-Load-024-400x225.jpg", "Robot przemysłowy w linii BRS"),
         "Systemy BRS automatyzują podawanie, obracanie i przekazywanie tafli między stanowiskami. Układ linii zależy od liczby obrabianych krawędzi i przebiegu produkcji.",
         ["https://bovone.com/sistemi-robotici-integrati-vetro"],
-        ["bovone-brs"],
+        [('BRS', 'sistemi-robotici-integrati-vetro')],
     ),
     (
         "Myjki do szkła",
@@ -242,7 +242,7 @@ bovone_groups = [
         "Myjki poziome BWM i pionowe BVR myją i suszą tafle. Wybór układu zależy od orientacji szkła na stanowiskach sąsiednich.",
         ["https://bovone.com/lavatrici"],
         [
-            'bovone-bwm',
+            ('BWM', 'lavatrici-orizzontali-bwm'),
             ('BVR', 'lavatrici-verticali-bvr'),
         ],
     ),
@@ -251,14 +251,14 @@ bovone_groups = [
         ("2024/09/Carico-e-preparazione-lastra.jpg", "Stanowisko załadunku tafli w linii do produkcji luster"),
         "Linie do srebrzenia przygotowują powierzchnię szkła i nakładają warstwę odbijającą, z której powstaje lustro.",
         ["https://bovone.com/linee-di-argentatura"],
-        ["bovone-linia-do-produkcji-luster"],
+        [('Linia do produkcji luster', 'linee-di-argentatura')],
     ),
     (
         "BOVONE DIAMOND TOOLS",
         ("2024/09/glass-Cup-diamond-metal-bond-wheels-and-peripheral-541x313.jpg", "Ściernice diamentowe BOVONE"),
         "Ściernice i narzędzia do szlifowania, fazowania i polerowania szkła. Dobór zależy od maszyny i wymaganego wykończenia krawędzi.",
         ["https://bovone.com/utensili-vetro"],
-        ["bovone-bovone-diamond-tools"],
+        [('BOVONE DIAMOND TOOLS', 'utensili-vetro')],
     ),
 ]
 bovone_overview = (
@@ -267,15 +267,10 @@ bovone_overview = (
 )
 bovone_sections = []
 for title, (image_path, image_alt), summary, sources, models in bovone_groups:
-    model_links = []
-    for model in models:
-        if isinstance(model, tuple):
-            name, path = model
-            url = "https://bovone.com/" + path
-        else:
-            name = products_by_slug[model]["name"]
-            url = model + ".html"
-        model_links.append(f"<li>{link(url, escape(name))}</li>")
+    model_links = [
+        f"<li>{link('https://bovone.com/' + path, escape(name))}</li>"
+        for name, path in models
+    ]
     source_labels = ["Oferta BOVONE ↗"] if len(sources) == 1 else ["Linie BOVONE ↗", "Piece BOVONE ↗"]
     source_links = " · ".join(link(url, label) for url, label in zip(sources, source_labels))
     bovone_sections.append(
@@ -292,7 +287,7 @@ page(
     intro("BOVONE", bovone_overview)
     + '<section class="wrap bovone-guide" aria-label="Technologie BOVONE">'
     + "".join(bovone_sections)
-    + link("kontakt.html", "Porozmawiajmy o doborze maszyny →", "btn")
+
     + "</section>",
 )
 descriptions = [
