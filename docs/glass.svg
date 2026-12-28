@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720">
+<defs>
+<linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#bffbff"/><stop offset=".39" stop-color="#48999f" stop-opacity=".18"/><stop offset=".73" stop-color="#135667" stop-opacity=".6"/><stop offset="1" stop-color="#adfdea"/></linearGradient>
+<path id="pane" fill="url(#glass)" stroke="#befff7" stroke-width="2" d="M470 880 860 220 1660 -180 1690 800Z"/>
+<g id="stack"><use href="#pane"/><use href="#pane" x="30" y="12"/><use href="#pane" x="60" y="24"/><use href="#pane" x="90" y="36"/></g>
+</defs>
+<use href="#stack" y="-180"/><use href="#stack" x="130" y="-120"/><use href="#stack" x="260" y="-60"/><use href="#stack" x="390"/>
+</svg>

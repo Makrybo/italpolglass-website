@@ -1,0 +1,298 @@
+"""Generate portable static HTML. Run from repository root."""
+
+import json, re
+from pathlib import Path
+from html import escape
+from urllib.parse import quote
+
+out = Path("docs")
+products = json.loads(Path("data/pl/products.json").read_text())
+brands = {"bovone": "BOVONE", "rcn": "RCN SOLUTIONS", "skillglass": "SKILLGLASS"}
+nav = {
+    "index": "Strona główna",
+    **brands,
+    "pozostali": "Pozostali producenci",
+    "uzywane": "Maszyny używane",
+    "katalogi": "Katalogi",
+    "firma": "O firmie",
+    "kontakt": "Kontakt",
+}
+mak = "https://www.makrybo.pl/maszyny-skillglass"
+ital = "https://italpolglass.pl/home/"
+edge = "https://bovone.com/molatrici-rettilinee-per-finiture-vetro"
+bev = "https://bovone.com/bisellatrici-rettilinee-vetro"
+logo = '<a class="logo" href="index.html" aria-label="ITALPOL GLASS – Strona główna"><i></i>ITALPOL<em>GLASS</em></a>'
+contact = '<a href="tel:+48608119225">PL &nbsp; +48 608 119 225</a> <a href="tel:+393355622250">IT &nbsp; +39 335 562 2250</a> <a href="mailto:italpol@italpolglass.it">italpol@italpolglass.it</a> <a href="mailto:italpolglass@italpolglass.pl">italpolglass@italpolglass.pl</a>'
+
+
+def link(url, label, cls=""):
+    return f'<a class="{cls}" href="{escape(url)}">{label}</a>'
+
+
+def offer(name):
+    return link(
+        "mailto:italpol@italpolglass.it?subject="
+        + quote("Zapytanie o ofertę – " + name),
+        "Zapytaj o ofertę &nbsp; →",
+        "btn",
+    )
+
+
+def slug(p):
+    return (
+        p["brand"]
+        + "-"
+        + re.sub(
+            "[^a-z0-9]+", "-", p["name"].lower().replace("ł", "l").replace("ó", "o")
+        ).strip("-")
+    )
+
+
+def page(key, title, desc, body):
+    menu = "".join(
+        link(i + ".html", "RCN" if i == "rcn" else v, "current" if i == key else "")
+        for i, v in nav.items()
+    )
+    (out / (key + ".html")).write_text(
+        f"""<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | ITALPOL GLASS</title><meta name="description" content="{escape(desc)}">
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="top"><div class="wrap"><span>Wersja demonstracyjna</span>{contact.split('</a>')[0]}</a></div></div>
+<div class="wrap bar">{logo}<nav id="menu">{menu}</nav><a class="search" href="maszyny.html" aria-label="Wyszukaj maszyny"></a><button aria-controls="menu" aria-expanded="false" id="toggle">Menu ☰</button></div></header>
+<main>{body}</main><footer><div class="wrap">{logo}<div>Jarosław Strejczek<br>Cesena, Włochy</div><div>{contact}</div><div>{link('maszyny.html','Wszystkie maszyny')}{link('zrodla.html','Źródła i materiały')}Wersja demonstracyjna</div></div></footer></body></html>"""
+    )
+
+
+def intro(title, desc, label="ITALPOL GLASS"):
+    return f'<section class="wrap intro"><small>{label}</small><h1>{title}</h1><p>{desc}</p></section>'
+
+
+def photo(p):
+    return (
+        '<div class="photo"><strong>'
+        + brands[p["brand"]]
+        + "</strong>"
+        + (
+            f'<img loading="lazy" src="{p["image"]}" alt="{p["name"] if not p["group"] else "Maszyna z rodziny "+p["name"].split()[-2]}">'
+            if p["image"]
+            else ""
+        )
+        + "</div>"
+    )
+
+
+def card(p):
+    return f"""<a class="card" data-brand="{p['brand']}" data-tech="{','.join(p['technology'])}" data-description="{p['description']}" href="{slug(p)}.html">{photo(p)}<div><small>{brands[p['brand']]} · {p['technology'][0]}</small><h3>{p['name']} →</h3>{p['description']}</div></a>"""
+
+
+def grid(items):
+    return '<div class="grid">' + "".join(map(card, items)) + "</div>"
+
+
+def filters(items, allbrands=False):
+    sel = (
+        '<select aria-label="Producent" id="brand"><option value="">Wszyscy producenci</option>'
+        + "".join(f'<option value="{b}">{v}</option>' for b, v in brands.items())
+        + "</select>"
+        if allbrands
+        else ""
+    )
+    return (
+        '<div class="filters"><input type="search" aria-label="Szukaj" placeholder="Szukaj maszyny lub technologii…">'
+        + sel
+        + '<select aria-label="Technologia" id="tech"><option value="">Wszystkie technologie</option>'
+        + "".join(
+            f"<option>{t}</option>"
+            for t in sorted(set(t for p in items for t in p["technology"]))
+        )
+        + '</select><button id="clear">Wyczyść</button></div><p role="status"></p>'
+        + grid(items)
+    )
+
+
+slides = [
+    (3, "Robotyzacja linii BRS"),
+    (2, "Fazowarka 471"),
+    (0, "Krawędziarka ELB 14/45"),
+]
+media = "".join(
+    f'<img class="slide" src="{products[i]["image"]}" alt="{label}" data-url="{slug(products[i])}.html" {"" if j==0 else "hidden"}>'
+    for j, (i, label) in enumerate(slides)
+)
+page(
+    "index",
+    "Włoskie maszyny do obróbki szkła",
+    "Maszyny BOVONE, RCN SOLUTIONS i SKILLGLASS dla polskich zakładów szklarskich. Kontakt z Jarosławem Strejczkiem.",
+    f"""
+<section class="hero">{media}<div class="wrap">
+<small>Włoska technologia &nbsp; / &nbsp; BOVONE</small>
+<h1>Maszyny do<br>obróbki szkła<span>.</span></h1>
+<p>Od szlifowania i fazowania po laminowanie szkła<br> i robotyzację całych linii produkcyjnych.</p>
+<div class="actions">{link('bovone.html','Poznaj BOVONE &nbsp; →','btn')}{link('maszyny.html','Wszystkie maszyny','outline')}</div>
+<div class="controls"><button aria-label="Poprzednie zdjęcie">←</button><button aria-label="Następne zdjęcie">→</button><b>01</b><progress value="1" max="3"></progress>03 <a aria-live="polite" href="bovone-brs.html">Robotyzacja linii BRS →</a></div></div></section>
+<section class="wrap"><small>Oferta ITALPOL GLASS</small><div class="row"><h2>Producenci</h2>{link('maszyny.html','Wyszukaj maszynę →')}</div><div class="makers">"""
+    + "".join(
+        f'<a href="{b}.html"><small>0{i+1} /</small><h3>{v} →</h3>{d}</a>'
+        for i, ((b, v), d) in enumerate(
+            zip(
+                brands.items(),
+                [
+                    "Krawędziarki, fazowarki, linie i roboty",
+                    "Laminowanie, gięcie i hartowanie",
+                    "Pionowe centra obróbcze CNC",
+                ],
+            )
+        )
+    )
+    + "</div><h2>Wybrane maszyny BOVONE</h2>"
+    + grid(products[:3])
+    + "</section>",
+)
+page(
+    "maszyny",
+    "Wyszukiwarka maszyn",
+    "Porównaj technologie i wybierz producenta.",
+    intro("Wszystkie maszyny", "Wyszukaj model lub wybierz technologię.")
+    + '<section class="wrap">'
+    + filters(products, True)
+    + "</section>",
+)
+descriptions = [
+    "Do płaskiej krawędzi wybierz serię ELB. Przy łączeniu tafli pod kątem sprawdź wersje z regulacją skosu. Do dekoracyjnych faz na lustrach służą fazowarki prostoliniowe.",
+    "Porównaj piece z workami próżniowymi i technologię bezworkową POWERLAM. Osobne grupy urządzeń służą do gięcia i hartowania chemicznego.",
+    "Wybierz główną operację na tafli. Centra E-D łączą obróbkę krawędzi z wierceniem i frezowaniem. Poniżej znajdziesz porównanie dziesięciu modeli.",
+]
+for (b, v), desc in zip(brands.items(), descriptions):
+    items = [p for p in products if p["brand"] == b]
+    extra = ""
+    if b == "bovone":
+        extra = link(edge, "Krawędziarki ELB →") + " · " + link(bev, "Fazowarki →")
+    if b == "skillglass":
+        extra = (
+            "<h2>Porównanie SKILLGLASS</h2><table><tr><th>Model</th><th>Główna funkcja</th></tr>"
+            + "".join(
+                "<tr><td>"
+                + link(slug(p) + ".html", p["name"])
+                + "</td><td>"
+                + p["group"]
+                + "</td></tr>"
+                for p in items
+            )
+            + "</table>"
+            + link(mak, "Zestawienie źródłowe MAKRYBO →")
+        )
+    page(
+        b,
+        v,
+        desc,
+        intro(v, desc)
+        + '<section class="wrap">'
+        + extra
+        + filters(items)
+        + "</section>",
+    )
+pdfs = {}
+for p in products:
+    b = p["brand"]
+    title = brands[b] + " " + p["name"]
+    resources = link(p["source"], "Źródło danych →")
+    if p["group"]:
+        resources += " " + link(mak, "Porównanie MAKRYBO →")
+    if p["pdf"]:
+        pdfs[p["pdf"]] = (
+            "BOVONE Glass"
+            if b == "bovone"
+            else (
+                "SKILLGLASS "
+                + p["pdf"].split("/")[-1].split("_low")[0].replace("EN_250831_", "")
+                if "makrybo" in p["pdf"]
+                else p["name"]
+            )
+        )
+        resources += " " + link(p["pdf"], "Katalog PDF →")
+    if p.get("manufacturer_pdf"):
+        pdfs[p["manufacturer_pdf"]] = p["name"] + " (producent)"
+        resources += " " + link(p["manufacturer_pdf"], "PDF producenta →")
+    if p["video"]:
+        resources += " " + link(p["video"], "▷ Film z pracy serii →")
+    rows = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in p["specs"].items())
+    page(
+        slug(p),
+        title,
+        p["description"],
+        f"""<section class="wrap detail"><div>{photo(p)}<p>{"Zdjęcie poglądowe rodziny maszyn." if p["group"] else ""}</p></div><div>{link(b+'.html','← '+brands[b])}<h1>{p['name']}</h1><small>{' / '.join(p['technology'])}</small><p>{p['description']}</p><table>{rows}</table>{offer(title)}<div class="links">{resources}</div></div></section>""",
+    )
+
+
+def simple(key, desc, content):
+    page(
+        key,
+        nav[key],
+        desc,
+        intro(nav[key], desc) + '<section class="wrap list">' + content + "</section>",
+    )
+
+
+simple(
+    "katalogi",
+    "Katalogi PDF otwierają się w serwisach producentów lub MAKRYBO. Dokumentację RCN znajdziesz na stronach poszczególnych urządzeń.",
+    "".join(link(u, v + " · PDF →") for u, v in pdfs.items())
+    + link("rcn.html", "Dokumentacja RCN →"),
+)
+simple(
+    "kontakt",
+    "ITALPOL GLASS · Jarosław Strejczek · Cesena, Włochy",
+    contact + offer("Maszyny do szkła"),
+)
+simple(
+    "pozostali",
+    "Marki z archiwalnej oferty ITALPOL GLASS. Aktualność oferty i dostępność urządzeń wymagają potwierdzenia.",
+    "".join(
+        link(
+            "mailto:italpol@italpolglass.it?subject=" + quote("Dostępność – " + n),
+            n + " →",
+        )
+        for n in [
+            "LOVATI FRATELLI",
+            "RBB",
+            "MAROSO",
+            "NUOVA OXIDAL",
+            "MG STUDIO",
+            "ALFEMA",
+            "MAZZAROPPI ENGINEERING",
+        ]
+    ),
+)
+simple(
+    "uzywane",
+    "Obecnie brak potwierdzonych ogłoszeń. W zapytaniu podaj rodzaj maszyny, oczekiwany rocznik, zakres grubości szkła i budżet.",
+    offer("Maszyny używane"),
+)
+simple(
+    "firma",
+    "Jarosław Strejczek prowadzi ITALPOL GLASS w Cesenie we Włoszech. Na rynku polskim reprezentuje BOVONE, RCN SOLUTIONS i SKILLGLASS.",
+    "<h2>Jak przygotować zapytanie?</h2><p>Podaj minimalne i maksymalne wymiary tafli, rodzaj szkła oraz liczbę elementów na zmianę. Przy obróbce pod okucia dołącz rysunek z wymiarami otworów i wycięć.</p>"
+    + link("kontakt.html", "Kontakt →"),
+)
+page(
+    "zrodla",
+    "Źródła",
+    "Materiały techniczne i fotografie.",
+    intro(
+        "Źródła i materiały",
+        "Zdjęcia i dokumentacja pozostają własnością autorów. Zakres wyposażenia i dostępność potwierdzamy indywidualnie.",
+    )
+    + '<section class="wrap list">'
+    + "".join(
+        link(u, n + " →")
+        for u, n in [
+            (ital, "ITALPOL GLASS"),
+            (mak, "MAKRYBO"),
+            (edge, "BOVONE · ELB"),
+            (bev, "BOVONE · fazowarki"),
+        ]
+        + [(p["source"], p["name"]) for p in products]
+    )
+    + "</section>",
+)
