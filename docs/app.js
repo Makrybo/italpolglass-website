@@ -9,21 +9,52 @@ document.addEventListener('keydown', e => {
     menuButton.focus();
   }
 });
-const slides = [...document.querySelectorAll('.slide')];
-let index = 0;
-document.querySelectorAll('.controls button').forEach((button, direction) => {
-  button.onclick = () => {
+const hero = document.querySelector('.hero');
+if (hero) {
+  const slides = [...hero.querySelectorAll('.slide')];
+  const primary = hero.querySelector('.btn');
+  const caption = hero.querySelector('.controls a');
+  const pause = hero.querySelector('.pause');
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
+  let timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    pause.classList.toggle('paused', paused);
+    pause.setAttribute('aria-label', paused ? 'Wznów pokaz' : 'Wstrzymaj pokaz');
+    if (!paused && !document.hidden && !hero.querySelector('a:focus-visible')) {
+      timer = setTimeout(() => changeSlide(1), 5000);
+    }
+  }
+
+  function changeSlide(step) {
     slides[index].hidden = true;
-    index = (index + (direction ? 1 : -1) + slides.length) % slides.length;
+    index = (index + step + slides.length) % slides.length;
     const slide = slides[index];
     slide.hidden = false;
-    document.querySelector('progress').value = index + 1;
-    document.querySelector('.controls b').textContent = '0' + (index + 1);
-    const target = document.querySelector('.controls a');
-    target.href = slide.dataset.url;
-    target.textContent = slide.alt + ' →';
+    hero.querySelector('small span').textContent = slide.dataset.brand;
+    hero.querySelector('p').textContent = slide.dataset.description;
+    primary.textContent = 'Poznaj ' + slide.dataset.brand + '  →';
+    primary.href = caption.href = slide.dataset.url;
+    caption.textContent = slide.alt + ' →';
+    hero.querySelector('progress').value = index + 1;
+    hero.querySelector('.controls b').textContent = String(index + 1).padStart(2, '0');
+    schedule();
+  }
+
+  hero.querySelector('.previous').onclick = () => changeSlide(-1);
+  hero.querySelector('.next').onclick = () => changeSlide(1);
+  pause.onclick = () => {
+    paused = !paused;
+    schedule();
   };
-});
+  hero.addEventListener('focusin', schedule);
+  hero.addEventListener('focusout', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
+}
+
 document.querySelectorAll('img').forEach(img => {
   img.onerror = () => img.style.opacity = '0';
   if (img.complete && !img.naturalWidth) img.onerror();

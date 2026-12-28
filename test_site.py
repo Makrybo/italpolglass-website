@@ -28,8 +28,14 @@ with sync_playwright() as pw:
             )
         p.goto("http://localhost:8765/")
         p.screenshot(path=f"/tmp/test{width}.png")
-        p.locator(".controls button").last.click()
-        assert "471" in p.locator(".controls a").inner_text()
+        for brand in ["rcn", "skillglass", "bovone"]:
+            p.click(".next")
+            assert p.locator(".hero .btn").get_attribute("href") == brand + ".html"
+            assert brand.upper() in p.locator(".hero small").inner_text()
+        p.click(".previous")
+        p.locator(".hero").click(position={"x": width - 18, "y": 120})
+        assert p.url.endswith("/skillglass.html")
+        p.go_back()
         if width < 1180:
             p.click("#toggle")
             assert p.locator("nav").is_visible()

@@ -5,7 +5,7 @@ Statyczna witryna. Do przeglądania wystarczy katalog `docs`. Uruchom z katalogu
 ## Aktualizacja
 
 1. W `data/pl/products.json` skopiuj obiekt produktu. Zmień nazwę, identyfikator marki, listę technologii (główna jako pierwsza), opis, słownik parametrów oraz adresy źródła, zdjęcia, katalogu i filmu. Puste adresy opcjonalne zapisz jako pusty tekst. Pole group opisuje główną funkcję w porównaniu SKILLGLASS. Zachowaj unikalność adresów generowanych z marki i nazwy. Przy zmianie nazwy usuń nieaktualny plik HTML.
-2. Nową markę dopisz w brands i descriptions w build.py, uzupełnij prezentację na stronie głównej. Przy zmianie kolejności produktów sprawdź indeksy slides i wyróżnione karty. Używaj wyłącznie zaufanych treści redakcyjnych bez kodu HTML.
+2. Nową markę dopisz w brands i descriptions w build.py, uzupełnij prezentację na stronie głównej. Przy zmianie kolejności produktów sprawdź wyróżnione karty. Slajdy w slides odwołują się do nazw plików produktów bez rozszerzenia. Używaj wyłącznie zaufanych treści redakcyjnych bez kodu HTML.
 3. Uruchom `python3 build.py` (Python 3.10+, bez zależności). Zapisz w Git dane i wygenerowane HTML. Style i zachowanie edytuj w docs/style.css i docs/app.js.
 4. Dla kolejnych wersji utwórz data/it i data/en, wydziel tłumaczenia tekstów szablonu, generuj do docs/it i docs/en z odpowiednim lang i ścieżkami zasobów. Dodaj hreflang po uruchomieniu wersji językowych.
 

@@ -21,7 +21,7 @@ mak = "https://www.makrybo.pl/maszyny-skillglass"
 ital = "https://italpolglass.pl/home/"
 edge = "https://bovone.com/molatrici-rettilinee-per-finiture-vetro"
 bev = "https://bovone.com/bisellatrici-rettilinee-vetro"
-logo = '<a class="logo" href="index.html" aria-label="ITALPOL GLASS – Strona główna"><i></i>ITALPOL<em>GLASS</em></a>'
+logo = '<a class="logo" href="index.html" aria-label="ITALPOL GLASS – Strona główna"><img src="italpol.webp" width="180" height="60" alt="ITALPOL GLASS"></a>'
 contact = '<a href="tel:+48608119225">PL &nbsp; +48 608 119 225</a> <a href="tel:+393355622250">IT &nbsp; +39 335 562 2250</a> <a href="mailto:italpol@italpolglass.it">italpol@italpolglass.it</a> <a href="mailto:italpolglass@italpolglass.pl">italpolglass@italpolglass.pl</a>'
 
 
@@ -112,25 +112,41 @@ def filters(items, allbrands=False):
 
 
 slides = [
-    (3, "Robotyzacja linii BRS"),
-    (2, "Fazowarka 471"),
-    (0, "Krawędziarka ELB 14/45"),
+    ("bovone-brs", "Robotyzacja linii BRS",
+     "Od szlifowania i fazowania po laminowanie szkła i robotyzację całych linii produkcyjnych."),
+    ("rcn-lammy-system-4", "Piec LAMMY SYSTEM 4",
+     "Piece i linie do laminowania szkła oraz urządzenia do gięcia i hartowania chemicznego."),
+    ("skillglass-skill-e-d", "Centrum CNC SKILL E-D",
+     "Pionowe maszyny CNC do wiercenia, frezowania i wykańczania krawędzi szkła."),
 ]
-media = "".join(
-    f'<img class="slide" src="{products[i]["image"]}" alt="{label}" data-url="{slug(products[i])}.html" {"" if j==0 else "hidden"}>'
-    for j, (i, label) in enumerate(slides)
-)
+products_by_slug = {slug(product): product for product in products}
+media = []
+for key, caption, description in slides:
+    machine = products_by_slug[key]
+    brand = machine["brand"]
+    name = "RCN" if brand == "rcn" else brands[brand]
+    hidden = "hidden" if media else ""
+    media.append(
+        f'<img class="slide" src="{machine["image"]}" alt="{caption}" '
+        f'data-url="{brand}.html" data-brand="{name}" '
+        f'data-description="{escape(description)}" {hidden}>'
+    )
 page(
     "index",
     "Włoskie maszyny do obróbki szkła",
     "Maszyny BOVONE, RCN SOLUTIONS i SKILLGLASS dla polskich zakładów szklarskich. Kontakt z Jarosławem Strejczkiem.",
     f"""
-<section class="hero">{media}<div class="wrap">
-<small>Włoska technologia &nbsp; / &nbsp; BOVONE</small>
+<section class="hero">{"".join(media)}<div class="wrap">
+<small>Włoska technologia <span>BOVONE</span></small>
 <h1>Maszyny do<br>obróbki szkła<span>.</span></h1>
-<p>Od szlifowania i fazowania po laminowanie szkła<br> i robotyzację całych linii produkcyjnych.</p>
+<p>{slides[0][2]}</p>
 <div class="actions">{link('bovone.html','Poznaj BOVONE &nbsp; →','btn')}{link('maszyny.html','Wszystkie maszyny','outline')}</div>
-<div class="controls"><button aria-label="Poprzednie zdjęcie">←</button><button aria-label="Następne zdjęcie">→</button><b>01</b><progress value="1" max="3"></progress>03 <a aria-live="polite" href="bovone-brs.html">Robotyzacja linii BRS →</a></div></div></section>
+<div class="controls">
+<button class="previous" aria-label="Poprzedni slajd">←</button>
+<button class="next" aria-label="Następny slajd">→</button>
+<button class="pause" aria-label="Wstrzymaj pokaz"></button>
+<b>01</b><progress aria-label="Numer slajdu" value="1" max="{len(slides)}"></progress>{len(slides):02}
+<a href="bovone.html">{slides[0][1]} →</a></div></div></section>
 <section class="wrap"><small>Oferta ITALPOL GLASS</small><div class="row"><h2>Producenci</h2>{link('maszyny.html','Wyszukaj maszynę →')}</div><div class="makers">"""
     + "".join(
         f'<a href="{b}.html"><small>0{i+1} /</small><h3>{v} →</h3>{d}</a>'
