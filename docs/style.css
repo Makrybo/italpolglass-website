@@ -153,6 +153,14 @@ footer .wrap{display:grid}
 .bovone-group{grid-template-columns:1fr;gap:8px;padding:20px 0}
 }
 
-.bovone-example{margin:8px 0 16px;max-width:440px}
-.bovone-example img{display:block;width:100%;height:auto;background:#f6f7f8}
-.bovone-example figcaption{font-size:.875rem;color:#496072;margin-top:8px}
+.bovone-thumb{
+  display:block;
+  width:160px;
+  max-width:100%;
+  height:90px;
+  object-fit:contain;
+  margin-top:12px;
+}
+@media(max-width:680px){
+  .bovone-thumb{width:128px;height:72px;margin-top:8px}
+}

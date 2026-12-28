@@ -186,6 +186,7 @@ page(
 bovone_groups = [
     (
         "Krawędziarki prostoliniowe",
+        ("2024/08/ELB_14_45-556x313.jpg", "Krawędziarka ELB 14/45"),
         "Szlifują i polerują krawędzie prostych tafli. Seria ELB obejmuje maszyny do krawędzi płaskich oraz wersje z regulacją kąta do obróbki pod skosem.",
         [edge],
         [
@@ -204,6 +205,7 @@ bovone_groups = [
     ),
     (
         "Fazowarki prostoliniowe",
+        ("2024/08/471-400x225.jpg", "Fazowarka 471"),
         "Wykonują dekoracyjną fazę wzdłuż krawędzi tafli, na przykład przy produkcji luster.",
         [bev],
         [
@@ -218,6 +220,7 @@ bovone_groups = [
     ),
     (
         "Laminowanie szkła",
+        ("2024/11/prova-linea-min-400x193.png", "Linia do laminowania szkła BOVONE"),
         "BOVONE oferuje linie do laminowania z folią PVB oraz piece do szkła laminowanego. Dobór zależy od rodzaju laminatu, formatu tafli i wydajności produkcji.",
         ["https://bovone.com/linee-per-vetro-laminato", "https://bovone.com/forni-per-il-vetro-laminato"],
         [
@@ -228,12 +231,14 @@ bovone_groups = [
     ),
     (
         "Robotyzacja obróbki",
+        ("2024/11/Applicazioni-High-Load-024-400x225.jpg", "Robot przemysłowy w linii BRS"),
         "Systemy BRS automatyzują podawanie, obracanie i przekazywanie tafli między stanowiskami. Układ linii zależy od liczby obrabianych krawędzi i przebiegu produkcji.",
         ["https://bovone.com/sistemi-robotici-integrati-vetro"],
         ["bovone-brs"],
     ),
     (
         "Myjki do szkła",
+        ("2024/08/macchina_BWM-400x143.jpg", "Myjka pozioma BWM"),
         "Myjki poziome BWM i pionowe BVR myją i suszą tafle. Wybór układu zależy od orientacji szkła na stanowiskach sąsiednich.",
         ["https://bovone.com/lavatrici"],
         [
@@ -243,12 +248,14 @@ bovone_groups = [
     ),
     (
         "Linie do produkcji luster",
+        ("2024/09/Carico-e-preparazione-lastra.jpg", "Stanowisko załadunku tafli w linii do produkcji luster"),
         "Linie do srebrzenia przygotowują powierzchnię szkła i nakładają warstwę odbijającą, z której powstaje lustro.",
         ["https://bovone.com/linee-di-argentatura"],
         ["bovone-linia-do-produkcji-luster"],
     ),
     (
         "BOVONE DIAMOND TOOLS",
+        ("2024/09/glass-Cup-diamond-metal-bond-wheels-and-peripheral-541x313.jpg", "Ściernice diamentowe BOVONE"),
         "Ściernice i narzędzia do szlifowania, fazowania i polerowania szkła. Dobór zależy od maszyny i wymaganego wykończenia krawędzi.",
         ["https://bovone.com/utensili-vetro"],
         ["bovone-bovone-diamond-tools"],
@@ -259,7 +266,7 @@ bovone_overview = (
     "znajdziesz modele lub rodziny urządzeń oraz link do oferty producenta."
 )
 bovone_sections = []
-for title, summary, sources, models in bovone_groups:
+for title, (image_path, image_alt), summary, sources, models in bovone_groups:
     model_links = []
     for model in models:
         if isinstance(model, tuple):
@@ -272,7 +279,10 @@ for title, summary, sources, models in bovone_groups:
     source_labels = ["Oferta BOVONE ↗"] if len(sources) == 1 else ["Linie BOVONE ↗", "Piece BOVONE ↗"]
     source_links = " · ".join(link(url, label) for url, label in zip(sources, source_labels))
     bovone_sections.append(
-        f'<article class="bovone-group"><h2>{title}</h2><div><p>{summary}</p>'
+        f'<article class="bovone-group"><div><h2>{title}</h2>'
+        f'<img class="bovone-thumb" src="https://bovone.com/wp-content/uploads/{image_path}" '
+        f'alt="{escape(image_alt)}" width="160" height="90" loading="lazy"></div>'
+        f'<div><p>{summary}</p>'
         f'<ul>{"".join(model_links)}</ul><div class="bovone-source">{source_links}</div></div></article>'
     )
 page(
@@ -281,9 +291,6 @@ page(
     bovone_overview,
     intro("BOVONE", bovone_overview)
     + '<section class="wrap bovone-guide" aria-label="Technologie BOVONE">'
-    + '<figure class="bovone-example"><img src="https://bovone.com/wp-content/uploads/2024/08/ELB_14_45-768x432.jpg" '
-    'alt="Krawędziarka BOVONE ELB 14/45" width="768" height="432">'
-    '<figcaption>BOVONE ELB 14/45 · zdjęcie producenta</figcaption></figure>'
     + "".join(bovone_sections)
     + link("kontakt.html", "Porozmawiajmy o doborze maszyny →", "btn")
     + "</section>",
