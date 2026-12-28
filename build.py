@@ -183,16 +183,83 @@ page(
     + filters(products, True)
     + "</section>",
 )
+bovone_groups = [
+    (
+        "Krawędziarki prostoliniowe",
+        "Szlifują i polerują krawędzie prostych tafli. Seria ELB obejmuje maszyny do krawędzi płaskich oraz wersje z regulacją kąta do obróbki pod skosem.",
+        [edge],
+        ["bovone-elb-12-100", "bovone-elb-14-45"],
+    ),
+    (
+        "Fazowarki prostoliniowe",
+        "Wykonują dekoracyjną fazę wzdłuż krawędzi tafli, na przykład przy produkcji luster.",
+        [bev],
+        ["bovone-471"],
+    ),
+    (
+        "Laminowanie szkła",
+        "BOVONE oferuje linie do laminowania z folią PVB oraz piece do szkła laminowanego. Dobór zależy od rodzaju laminatu, formatu tafli i wydajności produkcji.",
+        ["https://bovone.com/linee-per-vetro-laminato", "https://bovone.com/forni-per-il-vetro-laminato"],
+        ["bovone-linia-do-laminowania-pvb"],
+    ),
+    (
+        "Robotyzacja obróbki",
+        "Systemy BRS automatyzują podawanie, obracanie i przekazywanie tafli między stanowiskami. Układ linii zależy od liczby obrabianych krawędzi i przebiegu produkcji.",
+        ["https://bovone.com/sistemi-robotici-integrati-vetro"],
+        ["bovone-brs"],
+    ),
+    (
+        "Myjki do szkła",
+        "Myjki poziome BWM i pionowe BVR myją i suszą tafle. Wybór układu zależy od orientacji szkła na stanowiskach sąsiednich.",
+        ["https://bovone.com/lavatrici"],
+        ["bovone-bwm"],
+    ),
+    (
+        "Linie do produkcji luster",
+        "Linie do srebrzenia przygotowują powierzchnię szkła i nakładają warstwę odbijającą, z której powstaje lustro.",
+        ["https://bovone.com/linee-di-argentatura"],
+        ["bovone-linia-do-produkcji-luster"],
+    ),
+    (
+        "BOVONE DIAMOND TOOLS",
+        "Ściernice i narzędzia do szlifowania, fazowania i polerowania szkła. Dobór zależy od maszyny i wymaganego wykończenia krawędzi.",
+        ["https://bovone.com/utensili-vetro"],
+        ["bovone-bovone-diamond-tools"],
+    ),
+]
+bovone_overview = (
+    "Wybierz technologię według operacji w zakładzie. Przy każdej grupie "
+    "znajdziesz przykładowe urządzenia z naszej oferty i katalog producenta."
+)
+bovone_sections = []
+for title, summary, sources, models in bovone_groups:
+    model_links = "".join(
+        f"<li>{link(key + '.html', escape(products_by_slug[key]['name']) + ' →')}</li>"
+        for key in models
+    )
+    source_labels = ["Oferta BOVONE ↗"] if len(sources) == 1 else ["Linie BOVONE ↗", "Piece BOVONE ↗"]
+    source_links = " · ".join(link(url, label) for url, label in zip(sources, source_labels))
+    bovone_sections.append(
+        f'<article class="bovone-group"><h2>{title}</h2><div><p>{summary}</p>'
+        f'<ul>{model_links}</ul><div class="bovone-source">{source_links}</div></div></article>'
+    )
+page(
+    "bovone",
+    "BOVONE",
+    bovone_overview,
+    intro("BOVONE", bovone_overview)
+    + '<section class="wrap bovone-guide" aria-label="Technologie BOVONE">'
+    + "".join(bovone_sections)
+    + link("kontakt.html", "Porozmawiajmy o doborze maszyny →", "btn")
+    + "</section>",
+)
 descriptions = [
-    "Do płaskiej krawędzi wybierz serię ELB. Przy łączeniu tafli pod kątem sprawdź wersje z regulacją skosu. Do dekoracyjnych faz na lustrach służą fazowarki prostoliniowe.",
     "Porównaj piece z workami próżniowymi i technologię bezworkową POWERLAM. Osobne grupy urządzeń służą do gięcia i hartowania chemicznego.",
     "Wybierz główną operację na tafli. Centra E-D łączą obróbkę krawędzi z wierceniem i frezowaniem. Poniżej znajdziesz porównanie dziesięciu modeli.",
 ]
-for (b, v), desc in zip(brands.items(), descriptions):
+for (b, v), desc in zip(list(brands.items())[1:], descriptions):
     items = [p for p in products if p["brand"] == b]
     extra = ""
-    if b == "bovone":
-        extra = link(edge, "Krawędziarki ELB →") + " · " + link(bev, "Fazowarki →")
     if b == "skillglass":
         extra = (
             "<h2>Porównanie SKILLGLASS</h2><table><tr><th>Model</th><th>Główna funkcja</th></tr>"

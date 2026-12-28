@@ -140,3 +140,15 @@ footer .wrap{display:grid}
 
 @media(max-width:420px){.hero p{min-height:4.65em}.actions a{padding:12px 3px;font-size:12px}}
 @media(max-width:350px){.hero small{font-size:10px;letter-spacing:.4px}.hero p{min-height:6.2em}}
+
+.bovone-guide.wrap{padding-top:16px}
+.bovone-group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.bovone-group h2{margin:0;font-size:clamp(22px,2.4vw,36px);line-height:1.15}
+.bovone-group p{margin:0;font-size:1rem}
+.bovone-group ul{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;list-style:none;margin:12px 0 6px}
+.bovone-group li a{text-decoration:underline;text-underline-offset:3px}
+.bovone-source{font-size:.875rem;color:#a60c22}
+.bovone-guide>.btn{margin-top:24px}
+@media(max-width:680px){
+.bovone-group{grid-template-columns:1fr;gap:8px;padding:20px 0}
+}
