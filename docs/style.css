@@ -15,7 +15,13 @@ button:hover{background:#e2ebef;color:var(--ink)}
 .logo img{display:block;width:clamp(148px,13vw,192px);height:auto}
 .top,.makers a:first-child{background:linear-gradient(110deg,#c40c20,#85071b);color:white}
 .top a:hover,.controls a:hover{color:white;text-decoration:underline}
-footer{border-top:5px solid var(--red)}
+footer{background:linear-gradient(112deg,#9c0b21,#58071b);border-top:5px solid var(--red)}
+footer a:hover{color:white;text-decoration:underline}
+.branding{display:flex;align-items:center;gap:12px}
+.branding .logo{flex:none}
+.brand-tagline{max-width:16ch;font-size:10px;font-weight:800;line-height:1.35;letter-spacing:.065em}
+.bar .brand-tagline{color:#85071b}
+.bar .brand-tagline:hover{text-decoration:underline}
 nav{font-size:clamp(12px,1vw,16px);gap:1.55vw}
 .search{width:19px;height:19px;border:2px solid;border-radius:50%;position:relative;margin-right:6px}
 .search:after{content:'';width:9px;height:2px;position:absolute;right:-7px;bottom:-3px;transform:rotate(45deg);background:currentColor}
@@ -86,7 +92,7 @@ th,td{border-bottom:1px solid var(--line);padding:14px 6px}
 .filters input{flex:1}
 footer .wrap{padding:58px 0;align-items:flex-start;flex-wrap:wrap;font-size:14px;line-height:2}
 footer div a{display:block}
-@media(max-width:1180px){
+@media(max-width:1399px){
 #toggle{display:block}
 .search{margin-left:auto}
 nav{display:none;position:absolute;top:100%;left:-6.82%;width:113.64%;background:white;padding:18px 6.82%;z-index:5;box-shadow:0 15px 20px #0002}
@@ -105,7 +111,10 @@ nav a{padding:9px 0}
 .row{margin-bottom:20px}
 .row h2{margin-bottom:0}
 .bar{height:72px;gap:14px}
-.logo img{width:min(42vw,156px)}
+.logo img{width:clamp(92px,27vw,146px)}
+.branding{gap:8px}
+.brand-tagline{font-size:clamp(8px,2.1vw,10px)}
+.bar .search,#toggle{flex-shrink:0}
 .top{font-size:10px;letter-spacing:0}
 .top .wrap{gap:4px}
 .top span:before{display:none}
