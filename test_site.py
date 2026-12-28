@@ -70,6 +70,25 @@ with sync_playwright() as pw:
                 width,
                 f,
             )
+        p.goto("http://localhost:8765/firma.html")
+        about = p.locator("main")
+        for target in ["bovone.html", "rcn.html", "skillglass.html", "kontakt.html"]:
+            assert about.locator(f'a[href="{target}"]').is_visible()
+        for target in [
+            "tel:+393355622250",
+            "tel:+48608119225",
+            "mailto:italpol@italpolglass.it",
+            "mailto:italpolglass@italpolglass.pl",
+            "https://italpolglass.pl/about-us/",
+            "https://italpolglass.pl/contact-us/",
+            "https://italpolglass.pl/home/",
+            "https://swiat-szkla.pl/article/13264-budynki-przeszklone-generacji-40-komfortowe-inteligentne-bezpieczne",
+        ]:
+            assert about.locator(f'a[href="{target}"]').is_visible()
+        assert about.locator('a[href="mailto:italpolglass@wp.eu"]').count() == 0
+        about.locator('a[href="bovone.html"]').focus()
+        p.keyboard.press("Enter")
+        p.wait_for_url("**/bovone.html")
         p.goto("http://localhost:8765/")
         p.screenshot(path=f"/tmp/test{width}.png")
         for brand in ["rcn", "skillglass", "bovone"]:
