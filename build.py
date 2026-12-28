@@ -10,7 +10,10 @@ products = json.loads(Path("data/pl/products.json").read_text())
 brands = {"bovone": "BOVONE", "rcn": "RCN SOLUTIONS", "skillglass": "SKILLGLASS"}
 nav = {
     "index": "Strona główna",
-    **brands,
+    "bovone": "BOVONE Szkło",
+    "bovone-kamien": "BOVONE Kamień",
+    "rcn": brands["rcn"],
+    "skillglass": brands["skillglass"],
     "pozostali": "Pozostali producenci",
     "uzywane": "Maszyny używane",
     "katalogi": "Katalogi",
@@ -265,30 +268,74 @@ bovone_overview = (
     "Wybierz technologię według operacji w zakładzie. Przy każdej grupie "
     "znajdziesz modele lub rodziny urządzeń oraz link do oferty producenta."
 )
-bovone_sections = []
-for title, (image_path, image_alt), summary, sources, models in bovone_groups:
-    model_links = [
-        f"<li>{link('https://bovone.com/' + path, escape(name))}</li>"
-        for name, path in models
-    ]
-    source_labels = ["Oferta BOVONE ↗"] if len(sources) == 1 else ["Linie BOVONE ↗", "Piece BOVONE ↗"]
-    source_links = " · ".join(link(url, label) for url, label in zip(sources, source_labels))
-    bovone_sections.append(
-        f'<article class="bovone-group"><div><h2>{title}</h2>'
-        f'<img class="bovone-thumb" src="https://bovone.com/wp-content/uploads/{image_path}" '
-        f'alt="{escape(image_alt)}" width="160" height="90" loading="lazy"></div>'
-        f'<div><p>{summary}</p>'
-        f'<ul>{"".join(model_links)}</ul><div class="bovone-source">{source_links}</div></div></article>'
-    )
+def bovone_guide(groups):
+    sections = []
+    for title, (image_path, image_alt), summary, sources, models in groups:
+        model_links = [
+            f"<li>{link('https://bovone.com/' + path, escape(name))}</li>"
+            for name, path in models
+        ]
+        source_labels = ["Oferta BOVONE ↗"] if len(sources) == 1 else ["Linie BOVONE ↗", "Piece BOVONE ↗"]
+        source_links = " · ".join(link(url, label) for url, label in zip(sources, source_labels))
+        sections.append(
+            f'<article class="bovone-group"><div><h2>{title}</h2>'
+            f'<img class="bovone-thumb" src="https://bovone.com/wp-content/uploads/{image_path}" '
+            f'alt="{escape(image_alt)}" width="160" height="90" loading="lazy"></div>'
+            f'<div><p>{summary}</p>'
+            f'<ul>{"".join(model_links)}</ul><div class="bovone-source">{source_links}</div></div></article>'
+        )
+    return '<section class="wrap bovone-guide" aria-label="Technologie BOVONE">' + "".join(sections) + "</section>"
+
+
 page(
     "bovone",
-    "BOVONE",
+    "BOVONE Szkło",
     bovone_overview,
-    intro("BOVONE", bovone_overview)
-    + '<section class="wrap bovone-guide" aria-label="Technologie BOVONE">'
-    + "".join(bovone_sections)
-
-    + "</section>",
+    intro("BOVONE Szkło", bovone_overview) + bovone_guide(bovone_groups),
+)
+stone_groups = [
+    (
+        "Szlifowanie i polerowanie krawędzi",
+        ("2024/08/Stonedge_15_45-556x313.jpg", "Szlifierka prostoliniowa BOVONE Stonedge 15/45"),
+        "Seria Stonedge obejmuje maszyny do wykańczania krawędzi płyt kamiennych i ceramicznych. W zależności od modelu pozwalają polerować krawędź płaską, obrabiać ją pod kątem, kalibrować lub zaokrąglać. Jolly 4 przygotowuje krawędzie pod 45° do łączenia płyt.",
+        ["https://bovone.com/molatrici-rettilinee-pietra"],
+        [
+            ("Stonedge 9+1", "lucidatrice-bordi-pietra-ceramica-stonedge-9-1"),
+            ("Jolly 4", "jolly-4"),
+            ("Stonedge 10", "lucidatrice-verticale-pietra-stonedge-10"),
+            ("Stonedge 11/45", "molatrice-rettilinea-pietra-stonedge-11-45"),
+            ("Stonedge 15/45", "molatrice-rettilinea-automatica-pietra-stonedge-15-45"),
+            ("Stonedge 15/45 Radius", "molatrice-rettilinea-automatica-pietra-stonedge-15-45-radius"),
+        ],
+    ),
+    (
+        "Robotyzacja obróbki kamienia",
+        ("2026/08/Robot-7-assi.jpg", "Robot przemysłowy BOVONE do obsługi płyt kamiennych"),
+        "Modułowy system BRS łączy szlifierkę Stonedge z robotem oraz stanowiskami załadunku i rozładunku. Automatyzuje obsługę płyt podczas szlifowania i polerowania krawędzi.",
+        ["https://bovone.com/sistemi-robotici-integrati-pietra"],
+        [("BRS do kamienia", "sistemi-robotici-integrati-pietra")],
+    ),
+    (
+        "Narzędzia do kamienia",
+        ("2024/09/stone-BLUE-LINE-541x313.png", "Narzędzia BOVONE Blue Line do kamienia"),
+        "Oferta obejmuje między innymi narzędzia CNC o małych średnicach, narzędzia do obróbki płyt Dekton oraz serię Blue Line. Szczegóły zastosowań podaje producent.",
+        ["https://bovone.com/stone-tools"],
+        [("Narzędzia CNC i Blue Line", "stone-tools")],
+    ),
+]
+stone_overview = (
+    "Maszyny do obróbki krawędzi płyt kamiennych i ceramicznych, "
+    "systemy robotyczne oraz narzędzia do kamienia."
+)
+page(
+    "bovone-kamien",
+    "BOVONE Kamień",
+    stone_overview,
+    intro("BOVONE Kamień", stone_overview)
+    + '<div class="wrap bovone-source">'
+    + link("https://bovone.com/stone-division", "Pełna oferta BOVONE Stone Division ↗")
+    + "</div>"
+    + bovone_guide(stone_groups),
 )
 descriptions = [
     "Porównaj piece z workami próżniowymi i technologię bezworkową POWERLAM. Osobne grupy urządzeń służą do gięcia i hartowania chemicznego.",

@@ -92,7 +92,7 @@ th,td{border-bottom:1px solid var(--line);padding:14px 6px}
 .filters input{flex:1}
 footer .wrap{padding:58px 0;align-items:flex-start;flex-wrap:wrap;font-size:14px;line-height:2}
 footer div a{display:block}
-@media(max-width:1399px){
+@media(max-width:1549px){
 #toggle{display:block}
 .search{margin-left:auto}
 nav{display:none;position:absolute;top:100%;left:-6.82%;width:113.64%;background:white;padding:18px 6.82%;z-index:5;box-shadow:0 15px 20px #0002}

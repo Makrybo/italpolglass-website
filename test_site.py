@@ -80,7 +80,7 @@ with sync_playwright() as pw:
         p.locator(".hero").click(position={"x": width - 18, "y": 120})
         assert p.url.endswith("/skillglass.html")
         p.go_back()
-        if width < 1180:
+        if p.locator("#toggle").is_visible():
             p.click("#toggle")
             assert p.locator("nav").is_visible()
             p.click("#toggle")
