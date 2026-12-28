@@ -136,7 +136,7 @@ page(
     "Włoskie maszyny do obróbki szkła",
     "Maszyny BOVONE, RCN SOLUTIONS i SKILLGLASS dla polskich zakładów szklarskich. Kontakt z Jarosławem Strejczkiem.",
     f"""
-<section class="hero">{"".join(media)}<div class="wrap">
+<section class="hero">{"".join(media)}<a class="hero-link" href="bovone.html" tabindex="-1" aria-hidden="true"></a><div class="wrap">
 <small>Włoska technologia <span>BOVONE</span></small>
 <h1>Maszyny do<br>obróbki szkła<span>.</span></h1>
 <p>{slides[0][2]}</p>
