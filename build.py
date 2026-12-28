@@ -120,6 +120,10 @@ slides = [
      "Pionowe maszyny CNC do wiercenia, frezowania i wykańczania krawędzi szkła."),
 ]
 products_by_slug = {slug(product): product for product in products}
+featured_machines = [
+    products_by_slug[key]
+    for key in ("bovone-elb-14-45", "rcn-lammy-system-4", "skillglass-skill-e-d")
+]
 media = []
 for key, caption, description in slides:
     machine = products_by_slug[key]
@@ -161,8 +165,8 @@ page(
             )
         )
     )
-    + "</div><h2>Wybrane maszyny BOVONE</h2>"
-    + grid(products[:3])
+    + "</div><h2>Wybrane maszyny</h2>"
+    + grid(featured_machines)
     + "</section>",
 )
 page(
