@@ -188,19 +188,43 @@ bovone_groups = [
         "Krawędziarki prostoliniowe",
         "Szlifują i polerują krawędzie prostych tafli. Seria ELB obejmuje maszyny do krawędzi płaskich oraz wersje z regulacją kąta do obróbki pod skosem.",
         [edge],
-        ["bovone-elb-12-100", "bovone-elb-14-45"],
+        [
+            ('ELB 102', 'molatrice-rettilinea-elb-102'),
+            ('ELB 10', 'molatrice-rettilinea-elb-10'),
+            ('ELB 10 +1', 'molatrice-rettilinea-elb-10-1'),
+            ('ELB 9 +2', 'molatrice-rettilinea-elb-9-2'),
+            ('ELB 12 HS', 'molatrice-rettilinea-elb-12-hs'),
+            'bovone-elb-12-100',
+            ('ELB 14', 'molatrice-rettilinea-elb-14'),
+            ('ELB 10/45', 'molatrice-rettilinea-elb-10-45'),
+            ('ELB 11/45', 'molatrice-rettilinea-elb-11-45'),
+            'bovone-elb-14-45',
+            ('ELB 17/45', 'molatrice-rettilinea-elb-17-45'),
+        ],
     ),
     (
         "Fazowarki prostoliniowe",
         "Wykonują dekoracyjną fazę wzdłuż krawędzi tafli, na przykład przy produkcji luster.",
         [bev],
-        ["bovone-471"],
+        [
+            ('251', 'bisellatrice-rettilinea-vetro-251-252'),
+            ('252', 'bisellatrice-rettilinea-vetro-251-252'),
+            ('251+1', 'bisellatrice-rettilinea-vetro-2511'),
+            ('361+2', 'bisellatrice-rettilinea-3612'),
+            ('462', 'bisellatrice-rettilinea-462'),
+            ('461+1', 'bisellatrice-rettilinea-4611'),
+            'bovone-471',
+        ],
     ),
     (
         "Laminowanie szkła",
         "BOVONE oferuje linie do laminowania z folią PVB oraz piece do szkła laminowanego. Dobór zależy od rodzaju laminatu, formatu tafli i wydajności produkcji.",
         ["https://bovone.com/linee-per-vetro-laminato", "https://bovone.com/forni-per-il-vetro-laminato"],
-        ["bovone-linia-do-laminowania-pvb"],
+        [
+            'bovone-linia-do-laminowania-pvb',
+            ('EVATHERM', 'evatherm-forno'),
+            ('HRC', 'forno-hrc'),
+        ],
     ),
     (
         "Robotyzacja obróbki",
@@ -212,7 +236,10 @@ bovone_groups = [
         "Myjki do szkła",
         "Myjki poziome BWM i pionowe BVR myją i suszą tafle. Wybór układu zależy od orientacji szkła na stanowiskach sąsiednich.",
         ["https://bovone.com/lavatrici"],
-        ["bovone-bwm"],
+        [
+            'bovone-bwm',
+            ('BVR', 'lavatrici-verticali-bvr'),
+        ],
     ),
     (
         "Linie do produkcji luster",
@@ -229,19 +256,24 @@ bovone_groups = [
 ]
 bovone_overview = (
     "Wybierz technologię według operacji w zakładzie. Przy każdej grupie "
-    "znajdziesz przykładowe urządzenia z naszej oferty i katalog producenta."
+    "znajdziesz modele lub rodziny urządzeń oraz link do oferty producenta."
 )
 bovone_sections = []
 for title, summary, sources, models in bovone_groups:
-    model_links = "".join(
-        f"<li>{link(key + '.html', escape(products_by_slug[key]['name']) + ' →')}</li>"
-        for key in models
-    )
+    model_links = []
+    for model in models:
+        if isinstance(model, tuple):
+            name, path = model
+            url = "https://bovone.com/" + path
+        else:
+            name = products_by_slug[model]["name"]
+            url = model + ".html"
+        model_links.append(f"<li>{link(url, escape(name))}</li>")
     source_labels = ["Oferta BOVONE ↗"] if len(sources) == 1 else ["Linie BOVONE ↗", "Piece BOVONE ↗"]
     source_links = " · ".join(link(url, label) for url, label in zip(sources, source_labels))
     bovone_sections.append(
         f'<article class="bovone-group"><h2>{title}</h2><div><p>{summary}</p>'
-        f'<ul>{model_links}</ul><div class="bovone-source">{source_links}</div></div></article>'
+        f'<ul>{"".join(model_links)}</ul><div class="bovone-source">{source_links}</div></div></article>'
     )
 page(
     "bovone",
@@ -249,6 +281,9 @@ page(
     bovone_overview,
     intro("BOVONE", bovone_overview)
     + '<section class="wrap bovone-guide" aria-label="Technologie BOVONE">'
+    + '<figure class="bovone-example"><img src="https://bovone.com/wp-content/uploads/2024/08/ELB_14_45-768x432.jpg" '
+    'alt="Krawędziarka BOVONE ELB 14/45" width="768" height="432">'
+    '<figcaption>BOVONE ELB 14/45 · zdjęcie producenta</figcaption></figure>'
     + "".join(bovone_sections)
     + link("kontakt.html", "Porozmawiajmy o doborze maszyny →", "btn")
     + "</section>",

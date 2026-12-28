@@ -152,3 +152,7 @@ footer .wrap{display:grid}
 @media(max-width:680px){
 .bovone-group{grid-template-columns:1fr;gap:8px;padding:20px 0}
 }
+
+.bovone-example{margin:8px 0 16px;max-width:440px}
+.bovone-example img{display:block;width:100%;height:auto;background:#f6f7f8}
+.bovone-example figcaption{font-size:.875rem;color:#496072;margin-top:8px}
