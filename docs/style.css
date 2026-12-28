@@ -130,4 +130,4 @@ footer .wrap{display:grid}
 }
 
 @media(max-width:420px){.hero p{min-height:4.65em}.actions a{padding:12px 3px;font-size:12px}}
-@media(max-width:350px){.hero p{min-height:6.2em}}
+@media(max-width:350px){.hero small{font-size:10px;letter-spacing:.4px}.hero p{min-height:6.2em}}
