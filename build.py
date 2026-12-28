@@ -361,11 +361,59 @@ simple(
     "Obecnie brak potwierdzonych ogłoszeń. W zapytaniu podaj rodzaj maszyny, oczekiwany rocznik, zakres grubości szkła i budżet.",
     offer("Maszyny używane"),
 )
-simple(
+page(
     "firma",
-    "Jarosław Strejczek prowadzi ITALPOL GLASS w Cesenie we Włoszech. Na rynku polskim reprezentuje BOVONE, RCN SOLUTIONS i SKILLGLASS.",
-    "<h2>Jak przygotować zapytanie?</h2><p>Podaj minimalne i maksymalne wymiary tafli, rodzaj szkła oraz liczbę elementów na zmianę. Przy obróbce pod okucia dołącz rysunek z wymiarami otworów i wycięć.</p>"
-    + link("kontakt.html", "Kontakt →"),
+    "O firmie",
+    "ITALPOL GLASS z Ceseny – maszyny do obróbki szkła, BOVONE, RCN SOLUTIONS i SKILLGLASS.",
+    intro(
+        "O firmie ITALPOL GLASS",
+        "Business Promoter in the Glass Industry · Cesena, Forlì-Cesena, Włochy",
+    )
+    + f"""<section class="wrap about">
+<h2>Włoskie technologie dla branży szklarskiej</h2>
+<p>ITALPOL GLASS działa w branży maszyn do obróbki szkła. Jarosław Strejczek jest kontaktem dla klientów w Polsce. ITALPOL figuruje w sieci BOVONE jako agent na Polskę; w ofercie demo prezentujemy również RCN SOLUTIONS i SKILLGLASS. Aktualny zakres współpracy i dostępność wymagają potwierdzenia.</p>
+<h2>Główne marki</h2>
+<div class="makers">
+<a href="bovone.html"><small>01 / Priorytet</small><h3>BOVONE →</h3>Krawędziarki, fazowarki, linie do laminowania i produkcji luster oraz robotyzacja. BOVONE Diamond Tools to narzędzia diamentowe do obróbki szkła.</a>
+<a href="rcn.html"><small>02 /</small><h3>RCN SOLUTIONS →</h3>Rozwiązania do laminowania, gięcia i hartowania chemicznego szkła.</a>
+<a href="skillglass.html"><small>03 /</small><h3>SKILLGLASS →</h3>Pionowe maszyny CNC do obróbki, wiercenia i frezowania szkła.</a>
+</div>
+<h2>Maszyny i zapytania</h2>
+<p>Informacje o ofercie obejmują sprzedaż maszyn nowych i używanych oraz maszyn po generalnym remoncie. Aktualny zakres oferty, dostępność i stan konkretnej maszyny należy potwierdzić w zapytaniu. Nie publikujemy niepotwierdzonych ogłoszeń.</p>
+<p>Wśród przedstawionych technologii znajdują się m.in. obróbka krawędzi, wiercenie, frezowanie, mycie oraz linie do produkcji luster. O inne urządzenia i serwis zapytaj bezpośrednio ITALPOL GLASS; zakres i dostępność wymagają potwierdzenia.</p>
+<p>Przy zapytaniu podaj wymiary tafli, rodzaj szkła i planowaną produkcję. Przy obróbce pod okucia dołącz rysunek otworów i wycięć.</p>
+<h2>Oferta uzupełniająca</h2>
+<p>W materiałach dotyczących dotychczasowej oferty ITALPOL GLASS wymieniano również poniższe firmy. Zakresy podano według informacji o producentach; aktualną ofertę i dostępność należy potwierdzić. Lista nie oznacza deklaracji oficjalnego przedstawicielstwa.</p>
+<ul>
+<li>Mazzaroppi Engineering – piece do gięcia i hartowania szkła.</li>
+<li>Lovati Fratelli – maszyny do obróbki szkła.</li>
+<li>RBB – urządzenia do podnoszenia i magazynowania szkła.</li>
+<li>Nuova Oxidal – okucia do szkła.</li>
+<li>Alfema – piaskarki.</li>
+<li>Maroso i MG Studio – zakres i dostępność wymagają potwierdzenia.</li>
+</ul>
+<p>{link('pozostali.html', 'Pozostali producenci →')} · {link('uzywane.html', 'Maszyny używane →')}</p>
+<h2>Kontakt</h2>
+<div class="links">{contact}</div>
+<p>{link('kontakt.html', 'Przejdź do kontaktu →')}</p>
+<h2>Źródła informacji</h2>
+<p>Informacje o ofercie wymagają potwierdzenia. Wskazanych stron ITALPOL GLASS i artykułu Świata Szkła nie udało się otworzyć podczas opracowania; poniżej podajemy je do ponownej weryfikacji wraz ze źródłami producentów.</p>
+<ul>
+<li>{link('https://italpolglass.pl/about-us/', 'ITALPOL GLASS – O firmie')}</li>
+<li>{link('https://italpolglass.pl/contact-us/', 'ITALPOL GLASS – Kontakt')}</li>
+<li>{link(ital, 'ITALPOL GLASS – strona główna')}</li>
+<li>{link('https://swiat-szkla.pl/article/13264-budynki-przeszklone-generacji-40-komfortowe-inteligentne-bezpieczne', 'Świat Szkła – artykuł branżowy')}</li>
+<li>{link('https://bovone.com/en', 'BOVONE – maszyny i Diamond Tools')}</li>
+<li>{link('https://bovone.com/network', 'BOVONE – sieć przedstawicieli')}</li>
+<li>{link('https://www.rcnsolutions.it/en/kilns/', 'RCN SOLUTIONS – piece')}</li>
+<li>{link('https://www.skillglassmachinery.com/en/skill-e-d-vertical-cnc-center/', 'SKILLGLASS – centrum CNC')}</li>
+<li>{link('https://www.mazzaroppi.com/en/about/', 'Mazzaroppi Engineering')}</li>
+<li>{link('https://www.lovatif.com/en/company', 'Lovati Fratelli')}</li>
+<li>{link('https://www.rbbimola.com/en/', 'RBB')}</li>
+<li>{link('https://www.nuovaoxidal.com/en/company-profile/', 'Nuova Oxidal')}</li>
+<li>{link('http://www.fpgroup-italia.com/it-it/azienda', 'Alfema')}</li>
+</ul>
+</section>""",
 )
 page(
     "zrodla",

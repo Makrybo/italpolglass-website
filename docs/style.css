@@ -82,6 +82,7 @@ h3{font-size:clamp(24px,2vw,32px)}
 .detail h1{font-size:clamp(35px,4vw,70px)}
 .links{margin-top:24px}
 .links a,.list a,table a,.row a{color:#b10b21;text-decoration:underline;text-underline-offset:4px}
+.about p a,.about li a{color:#b10b21;text-decoration:underline;text-underline-offset:4px}
 .intro{border-bottom:1px solid var(--line)}
 .list a:not(.btn){display:block;font-size:clamp(17px,1.7vw,26px);padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .list .btn{margin-top:20px;color:white}
