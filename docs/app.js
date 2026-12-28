@@ -13,6 +13,7 @@ const hero = document.querySelector('.hero');
 if (hero) {
   const slides = [...hero.querySelectorAll('.slide')];
   const primary = hero.querySelector('.btn');
+  const background = hero.querySelector('.hero-link');
   const caption = hero.querySelector('.controls a');
   const pause = hero.querySelector('.pause');
   let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,7 +37,7 @@ if (hero) {
     hero.querySelector('small span').textContent = slide.dataset.brand;
     hero.querySelector('p').textContent = slide.dataset.description;
     primary.textContent = 'Poznaj ' + slide.dataset.brand + '  →';
-    primary.href = caption.href = slide.dataset.url;
+    primary.href = background.href = caption.href = slide.dataset.url;
     caption.textContent = slide.alt + ' →';
     hero.querySelector('progress').value = index + 1;
     hero.querySelector('.controls b').textContent = String(index + 1).padStart(2, '0');

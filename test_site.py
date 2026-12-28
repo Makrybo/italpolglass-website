@@ -13,6 +13,50 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(
         executable_path="/usr/bin/chromium", args=["--no-sandbox"]
     )
+    p = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
+    p.route("https://**", lambda route: route.abort())
+    for index, brand in enumerate(["bovone", "rcn", "skillglass"]):
+        for target in ["background", "button"]:
+            p.goto("http://localhost:8765/")
+            p.click(".pause")
+            for _ in range(index):
+                p.click(".next")
+            hero = p.locator(".hero").bounding_box()
+            p.mouse.move(hero["x"] + hero["width"] - 18, hero["y"] + 120)
+            button = p.locator(".hero .btn")
+            assert button.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(219, 17, 38)"
+            assert button.evaluate("(e) => getComputedStyle(e).color") == "rgb(255, 255, 255)"
+            button.hover()
+            assert button.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)"
+            assert button.evaluate("(e) => getComputedStyle(e).color") == "rgb(11, 28, 48)"
+            if target == "button":
+                button.click()
+            else:
+                p.mouse.click(hero["x"] + hero["width"] - 18, hero["y"] + 120)
+            p.wait_for_url("**/" + brand + ".html")
+    p.goto("http://localhost:8765/")
+    p.wait_for_timeout(5200)
+    assert p.locator(".hero .btn").get_attribute("href") == "rcn.html"
+    p.locator(".pause").focus()
+    p.keyboard.press("Enter")
+    assert p.locator(".pause").get_attribute("aria-label") == "Wznów pokaz"
+    p.wait_for_timeout(5200)
+    assert p.locator(".hero .btn").get_attribute("href") == "rcn.html"
+    p.locator(".previous").focus()
+    p.keyboard.press("Enter")
+    assert p.locator(".hero .btn").get_attribute("href") == "bovone.html"
+    p.locator(".pause").focus()
+    p.keyboard.press("Enter")
+    assert p.locator(".pause").get_attribute("aria-label") == "Wstrzymaj pokaz"
+    p.wait_for_timeout(5200)
+    assert p.locator(".hero .btn").get_attribute("href") == "rcn.html"
+    p.locator(".next").focus()
+    p.keyboard.press("Enter")
+    assert p.locator(".hero .btn").get_attribute("href") == "skillglass.html"
+    p.locator(".hero .btn").focus()
+    p.keyboard.press("Enter")
+    p.wait_for_url("**/skillglass.html")
+    p.close()
     for width in [1440, 390, 320, 820, 1200]:
         p = browser.new_page(
             viewport={"width": width, "height": 900},
