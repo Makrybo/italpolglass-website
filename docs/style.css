@@ -225,10 +225,47 @@ footer .wrap{display:grid}
 .hero:has(.service-slide:not([hidden])){background:#41080c}
 .hero:has(.service-slide:not([hidden])):after{display:none}
 .hero:has(.service-slide:not([hidden])) .wrap{padding-top:18px}
-.hero:has(.service-slide:not([hidden])) :is(small,h1,p,.outline){display:none}
+.hero:has(.service-slide:not([hidden])) :is(small,h1,p){display:none}
+.hero:has(.service-slide:not([hidden])) .outline{display:none}
 .hero:has(.service-slide:not([hidden])) .actions{display:block;margin:0 0 16px}
 .hero:has(.service-slide:not([hidden])) .btn{display:inline-block}
 .service-page h2{font-size:clamp(26px,3vw,40px);margin:0 0 16px}
 .service-page ul{max-width:760px;padding-left:20px;margin:20px 0 40px}
 .service-page li{margin:8px 0}
 .service-page a:not(.btn){color:#9e1028;text-decoration:underline}
+
+@media(min-width:1001px){
+  .hero:has(.service-slide:not([hidden])){
+    padding-bottom:84px;
+    background:#41080c;
+  }
+  .slide.service-slide:not([hidden]){
+    inset:auto;
+    z-index:0;
+    max-height:none;
+    background:none;
+  }
+  .hero:has(.slide.service-slide:not([hidden]))::after{
+    display:block;
+    inset:0 0 auto;
+    height:auto;
+    aspect-ratio:1200 / 630;
+    z-index:0;
+    pointer-events:none;
+    background:linear-gradient(90deg,#470611ff 0%,#580714fc 27%,#580714e8 32%,transparent 38%);
+    mask-image:linear-gradient(#000 73%,transparent 85%);
+  }
+  .hero:has(.service-slide:not([hidden])) .wrap{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    padding:4.7vw 0 0;
+    pointer-events:none;
+  }
+  .hero:has(.service-slide:not([hidden])) :is(small,h1,p){display:block;max-width:31%}
+  .hero:has(.service-slide:not([hidden])) h1{font-size:clamp(38px,4.2vw,80px);margin:1vw 0}
+  .hero:has(.service-slide:not([hidden])) p{font-size:clamp(15px,1.3vw,23px);min-height:0;margin:0}
+  .hero:has(.service-slide:not([hidden])) .actions{margin:1.6vw 0 0}
+  .hero:has(.service-slide:not([hidden])) .controls{position:absolute;inset:auto 0 20px}
+  .hero:has(.service-slide:not([hidden])) :is(a,button){pointer-events:auto}
+}
