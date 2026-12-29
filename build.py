@@ -387,6 +387,7 @@ page(
   <h2>Jak zgłosić maszynę do serwisu?</h2>
   <p>Przygotuj model maszyny, zdjęcie tabliczki znamionowej, opis usterki, komunikaty ze sterowania i lokalizację zakładu.</p>
   <a class="btn" href="tel:+48608599985">Zadzwoń do MAKRYBO · +48 608 599 985</a>
+  <p><a href="https://www.makrybo.pl/">Odwiedź stronę MAKRYBO.pl →</a></p>
   <p><a href="https://www.makrybo.pl/oferta">Zakres usług na MAKRYBO.pl →</a> · <a href="https://www.makrybo.pl/kontakt">Kontakt do MAKRYBO →</a></p>
 </section>
 """,
