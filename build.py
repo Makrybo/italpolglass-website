@@ -68,7 +68,7 @@ def page(key, title, desc, body):
 
     menu = (
         nav_link("index", "Start")
-        + nav_group("BOVONE", [("bovone", "Szkło"), ("bovone-kamien", "Kamień")])
+        + nav_group("BOVONE", [("bovone", "Szkło"), ("bovone-kamien", "Kamień"), ("bovone-serwis", "Serwis BOVONE w Polsce")])
         + nav_link("rcn", "RCN")
         + nav_link("skillglass", "SKILLGLASS")
         + nav_group("Oferta", [(route, nav[route]) for route in ("pozostali", "uzywane", "katalogi")])
@@ -166,6 +166,14 @@ for key, caption, description in slides:
         f'data-url="{brand}.html" data-brand="{name}" '
         f'data-description="{escape(description)}" {hidden}>'
     )
+service_title = "Serwis BOVONE w Polsce"
+service_summary = "MAKRYBO serwisuje krawędziarki i fazowarki BOVONE w zakładach klientów oraz we własnym warsztacie."
+workshop_photo = "https://www.makrybo.pl/images/design/podstrona-img-warsztat.webp"
+media.append(
+    f'<img class="slide service-slide" src="{workshop_photo}" alt="Warsztat MAKRYBO" '
+    f'data-url="bovone-serwis.html" data-brand="BOVONE" data-title="{service_title}" '
+    f'data-cta="Poznaj serwis BOVONE" data-description="{service_summary}" hidden>'
+)
 page(
     "index",
     "Włoskie maszyny do obróbki szkła",
@@ -180,7 +188,7 @@ page(
 <button class="previous" aria-label="Poprzedni slajd">←</button>
 <button class="next" aria-label="Następny slajd">→</button>
 <button class="pause" aria-label="Wstrzymaj pokaz"></button>
-<b>01</b><progress aria-label="Numer slajdu" value="1" max="{len(slides)}"></progress>{len(slides):02}
+<b>01</b><progress aria-label="Numer slajdu" value="1" max="{len(media)}"></progress>{len(media):02}
 <a href="bovone.html">{slides[0][1]} →</a></div></div></section>
 <section class="wrap"><small>Oferta ITALPOL GLASS</small><div class="row"><h2>Producenci</h2>{link('maszyny.html','Wyszukaj maszynę →')}</div><div class="makers">"""
     + "".join(
@@ -359,6 +367,28 @@ page(
     + link("https://bovone.com/stone-division", "Pełna oferta BOVONE Stone Division ↗")
     + "</div>"
     + bovone_guide(stone_groups),
+)
+page(
+    "bovone-serwis",
+    service_title,
+    service_summary,
+    intro(service_title, service_summary)
+    + """
+<section class="wrap service-page">
+  <h2>Naprawy i remonty maszyn BOVONE</h2>
+  <p>MAKRYBO przedstawia się jako rekomendowany serwis BOVONE w Polsce. Specjalizuje się w naprawach maszyn do obróbki szkła płaskiego. Zakres prac, dojazd i termin potwierdza po zapoznaniu się ze zgłoszeniem.</p>
+  <ul>
+    <li><strong>Diagnostyka i naprawy.</strong> Ustalenie przyczyny usterki oraz naprawy krawędziarek i fazowarek, również z dojazdem do zakładu.</li>
+    <li><strong>Remonty i regeneracja.</strong> Remonty generalne szlifierek i fazowarek oraz szlifowanie tylnego pasa prowadzącego.</li>
+    <li><strong>Relokacja.</strong> Demontaż, transport i ponowny montaż maszyn do obróbki szkła według uzgodnionego zakresu.</li>
+    <li><strong>Części i narzędzia.</strong> Dobór do modelu maszyny według <a href="https://www.makrybo.pl/sprzedaz-czesci-i-narzedzi-do-maszyn-bovone">oferty części i narzędzi BOVONE</a>.</li>
+  </ul>
+  <h2>Jak zgłosić maszynę do serwisu?</h2>
+  <p>Przygotuj model maszyny, zdjęcie tabliczki znamionowej, opis usterki, komunikaty ze sterowania i lokalizację zakładu.</p>
+  <a class="btn" href="tel:+48608599985">Zadzwoń do MAKRYBO · +48 608 599 985</a>
+  <p><a href="https://www.makrybo.pl/oferta">Zakres usług na MAKRYBO.pl →</a> · <a href="https://www.makrybo.pl/kontakt">Kontakt do MAKRYBO →</a></p>
+</section>
+""",
 )
 descriptions = [
     "Porównaj piece z workami próżniowymi i technologię bezworkową POWERLAM. Osobne grupy urządzeń służą do gięcia i hartowania chemicznego.",

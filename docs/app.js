@@ -30,6 +30,8 @@ const hero = document.querySelector('.hero');
 if (hero) {
   const slides = [...hero.querySelectorAll('.slide')];
   const primary = hero.querySelector('.btn');
+  const heading = hero.querySelector('h1');
+  const originalHeading = heading.innerHTML;
   const background = hero.querySelector('.hero-link');
   const caption = hero.querySelector('.controls a');
   const pause = hero.querySelector('.pause');
@@ -53,9 +55,14 @@ if (hero) {
     slide.hidden = false;
     hero.querySelector('small span').textContent = slide.dataset.brand;
     hero.querySelector('p').textContent = slide.dataset.description;
-    primary.textContent = 'Poznaj ' + slide.dataset.brand + '  →';
+    if (slide.dataset.title) {
+      heading.textContent = slide.dataset.title;
+    } else {
+      heading.innerHTML = originalHeading;
+    }
+    primary.textContent = (slide.dataset.cta || 'Poznaj ' + slide.dataset.brand) + '  →';
     primary.href = background.href = caption.href = slide.dataset.url;
-    caption.textContent = slide.alt + ' →';
+    caption.textContent = (slide.dataset.title || slide.alt) + ' →';
     hero.querySelector('progress').value = index + 1;
     hero.querySelector('.controls b').textContent = String(index + 1).padStart(2, '0');
     schedule();

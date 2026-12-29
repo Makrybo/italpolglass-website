@@ -72,13 +72,13 @@ with sync_playwright() as pw:
             )
         p.goto("http://localhost:8765/")
         p.screenshot(path=f"/tmp/test{width}.png")
-        for brand in ["rcn", "skillglass", "bovone"]:
+        for brand in ["rcn", "skillglass", "bovone-serwis", "bovone"]:
             p.click(".next")
             assert p.locator(".hero .btn").get_attribute("href") == brand + ".html"
-            assert brand.upper() in p.locator(".hero small").inner_text()
+            assert brand.split("-")[0].upper() in p.locator(".hero small").inner_text()
         p.click(".previous")
         p.locator(".hero").click(position={"x": width - 18, "y": 120})
-        assert p.url.endswith("/skillglass.html")
+        assert p.url.endswith("/bovone-serwis.html")
         p.go_back()
         if p.locator("#toggle").is_visible():
             p.click("#toggle")
