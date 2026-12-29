@@ -376,7 +376,7 @@ page(
     + """
 <section class="wrap service-page">
   <h2>Naprawy i remonty maszyn BOVONE</h2>
-  <p>MAKRYBO przedstawia się jako rekomendowany serwis BOVONE w Polsce. Specjalizuje się w naprawach maszyn do obróbki szkła płaskiego. Zakres prac, dojazd i termin potwierdza po zapoznaniu się ze zgłoszeniem.</p>
+  <p>MAKRYBO przedstawia się jako rekomendowany serwis BOVONE w Polsce. Wykonuje naprawy gwarancyjne i pogwarancyjne maszyn BOVONE do obróbki szkła płaskiego. Zakres prac, dojazd i termin potwierdza po zapoznaniu się ze zgłoszeniem.</p>
   <ul>
     <li><strong>Diagnostyka i naprawy.</strong> Ustalenie przyczyny usterki oraz naprawy krawędziarek i fazowarek, również z dojazdem do zakładu.</li>
     <li><strong>Remonty i regeneracja.</strong> Remonty generalne szlifierek i fazowarek oraz szlifowanie tylnego pasa prowadzącego.</li>
