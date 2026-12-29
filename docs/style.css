@@ -214,16 +214,19 @@ footer .wrap{display:grid}
 
 .slide.service-slide:not([hidden]){
   position:relative;
+  inset:auto;
+  z-index:0;
   display:block;
-  width:100%;
+  width:90%;
   height:auto;
-  max-height:650px;
+  max-height:585px;
+  margin-inline:auto;
   object-fit:contain;
   padding:0;
-  background:#41080c;
+  background:none;
 }
 .hero:has(.service-slide:not([hidden])){background:#41080c}
-.hero:has(.service-slide:not([hidden])):after{display:none}
+.hero:has(.service-slide:not([hidden]))::after{content:none}
 .hero:has(.service-slide:not([hidden])) .wrap{padding-top:18px}
 .hero:has(.service-slide:not([hidden])) :is(small,h1,p,.outline){display:none}
 .hero:has(.service-slide:not([hidden])) .actions{display:block;margin:0 0 16px}
