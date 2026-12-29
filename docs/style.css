@@ -228,7 +228,8 @@ footer .wrap{display:grid}
 .hero:has(.service-slide:not([hidden])){background:#41080c}
 .hero:has(.service-slide:not([hidden]))::after{content:none}
 .hero:has(.service-slide:not([hidden])) .wrap{padding-top:18px}
-.hero:has(.service-slide:not([hidden])) :is(small,h1,p,.outline){display:none}
+.hero:has(.service-slide:not([hidden])) :is(small,h1,p){display:none}
+.hero:has(.service-slide:not([hidden])) .outline{display:none}
 .hero:has(.service-slide:not([hidden])) .actions{display:block;margin:0 0 16px}
 .hero:has(.service-slide:not([hidden])) .btn{display:inline-block}
 .service-page h2{font-size:clamp(26px,3vw,40px);margin:0 0 16px}
@@ -244,7 +245,7 @@ footer .wrap{display:grid}
     position:absolute;
     inset:24px 4% auto auto;
     width:53%;
-    height:calc(100% - 115px);
+    height:calc(100% - 150px);
     max-height:none;
     margin:0;
   }
@@ -253,7 +254,7 @@ footer .wrap{display:grid}
   }
   .hero:has(.service-slide:not([hidden])) :is(small,h1,p){display:block}
   .hero:has(.service-slide:not([hidden])) h1{
-    max-width:42%;
+    max-width:39%;
     font-size:clamp(48px,5.4vw,86px);
   }
   .hero:has(.service-slide:not([hidden])) p{max-width:min(38%,26em)}
