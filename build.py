@@ -83,7 +83,8 @@ def page(key, title, desc, body):
 <meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
 <body><header>
 <div class="top site-tagline"><a href="firma.html" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
-<div class="wrap bar">{logo}<div class="header-phones">
+<div class="wrap bar"><div class="header-brand">{logo}<span class="header-signature">Jarosław Strejczyk</span></div>
+<div class="header-phones">
 <a href="tel:+393355622250"><span>Włochy</span> +39 335 562 2250</a>
 <a href="tel:+48608119225"><span>Polska</span> +48 608 119 225</a>
 </div></div>

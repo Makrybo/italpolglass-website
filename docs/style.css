@@ -196,3 +196,18 @@ footer .wrap{display:grid}
   #menu .search{margin:12px 15px}
   #menu .nav-contact{justify-self:start;margin-left:0}
 }
+
+@font-face{
+  font-family:Caveat;
+  src:url("fonts/caveat-signature.woff2") format("woff2");
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+}
+.header-brand{display:flex;align-items:center;gap:clamp(10px,2vw,26px)}
+.header-brand .logo{flex:none}
+.header-signature{color:#80132a;font:600 clamp(25px,3vw,48px)/1.1 Caveat,cursive;white-space:nowrap}
+@media (max-width:520px){
+  header .bar{height:auto;flex-wrap:wrap;gap:8px;padding:12px 0}
+  .header-phones{width:100%;flex-direction:row;flex-wrap:wrap;gap:4px 12px}
+}
