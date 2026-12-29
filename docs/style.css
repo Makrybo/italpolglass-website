@@ -212,11 +212,22 @@ footer .wrap{display:grid}
   .header-phones{width:100%;flex-direction:row;flex-wrap:wrap;gap:4px 12px}
 }
 
-.slide.service-slide{background:none;object-fit:cover;padding-left:0;object-position:center}
-.hero:has(.service-slide:not([hidden])):after{
-  background:linear-gradient(90deg,#4a091a 0%,#610d22e8 40%,#38102133 100%);
+.slide.service-slide:not([hidden]){
+  position:relative;
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:650px;
+  object-fit:contain;
+  padding:0;
+  background:#41080c;
 }
-.hero:has(.service-slide:not([hidden])) h1{max-width:9em}
+.hero:has(.service-slide:not([hidden])){background:#41080c}
+.hero:has(.service-slide:not([hidden])):after{display:none}
+.hero:has(.service-slide:not([hidden])) .wrap{padding-top:18px}
+.hero:has(.service-slide:not([hidden])) :is(small,h1,p,.outline){display:none}
+.hero:has(.service-slide:not([hidden])) .actions{display:block;margin:0 0 16px}
+.hero:has(.service-slide:not([hidden])) .btn{display:inline-block}
 .service-page h2{font-size:clamp(26px,3vw,40px);margin:0 0 16px}
 .service-page ul{max-width:760px;padding-left:20px;margin:20px 0 40px}
 .service-page li{margin:8px 0}

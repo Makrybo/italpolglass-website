@@ -168,9 +168,9 @@ for key, caption, description in slides:
     )
 service_title = "Serwis BOVONE w Polsce"
 service_summary = "MAKRYBO serwisuje krawędziarki i fazowarki BOVONE w zakładach klientów oraz we własnym warsztacie."
-workshop_photo = "https://www.makrybo.pl/images/design/podstrona-img-warsztat.webp"
+service_banner = "bovone-serwis.jpg"
 media.append(
-    f'<img class="slide service-slide" src="{workshop_photo}" alt="Warsztat MAKRYBO" '
+    f'<img class="slide service-slide" src="{service_banner}" alt="MAKRYBO – serwis, diagnostyka, remonty i części do maszyn BOVONE" '
     f'data-url="bovone-serwis.html" data-brand="BOVONE" data-title="{service_title}" '
     f'data-cta="Poznaj serwis BOVONE" data-description="{service_summary}" hidden>'
 )
