@@ -217,46 +217,18 @@ footer .wrap{display:grid}
   inset:auto;
   z-index:0;
   display:block;
-  width:90%;
+  width:100%;
   height:auto;
-  max-height:585px;
-  margin-inline:auto;
   object-fit:contain;
   padding:0;
-  background:none;
 }
 .hero:has(.service-slide:not([hidden])){background:#41080c}
 .hero:has(.service-slide:not([hidden]))::after{content:none}
 .hero:has(.service-slide:not([hidden])) .wrap{padding-top:18px}
-.hero:has(.service-slide:not([hidden])) :is(small,h1,p){display:none}
-.hero:has(.service-slide:not([hidden])) .outline{display:none}
+.hero:has(.service-slide:not([hidden])) :is(small,h1,p,.outline){display:none}
 .hero:has(.service-slide:not([hidden])) .actions{display:block;margin:0 0 16px}
 .hero:has(.service-slide:not([hidden])) .btn{display:inline-block}
 .service-page h2{font-size:clamp(26px,3vw,40px);margin:0 0 16px}
 .service-page ul{max-width:760px;padding-left:20px;margin:20px 0 40px}
 .service-page li{margin:8px 0}
 .service-page a:not(.btn){color:#9e1028;text-decoration:underline}
-
-@media (min-width:1001px){
-  .hero:has(.service-slide:not([hidden])){
-    background:linear-gradient(110deg,#530416,#730717 48%,#41080c);
-  }
-  .slide.service-slide:not([hidden]){
-    position:absolute;
-    inset:24px 4% auto auto;
-    width:53%;
-    height:calc(100% - 150px);
-    max-height:none;
-    margin:0;
-  }
-  .hero:has(.service-slide:not([hidden])) .wrap{
-    padding-top:clamp(68px,7vw,125px);
-  }
-  .hero:has(.service-slide:not([hidden])) :is(small,h1,p){display:block}
-  .hero:has(.service-slide:not([hidden])) h1{
-    max-width:39%;
-    font-size:clamp(48px,5.4vw,86px);
-  }
-  .hero:has(.service-slide:not([hidden])) p{max-width:min(38%,26em)}
-  .hero:has(.service-slide:not([hidden])) .actions{margin:36px 0 6vw}
-}
