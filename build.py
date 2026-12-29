@@ -27,7 +27,7 @@ bev = "https://bovone.com/bisellatrici-rettilinee-vetro"
 logo = '<a class="logo" href="index.html" aria-label="ITALPOL GLASS – Strona główna"><img src="italpol.webp" width="180" height="60" alt="ITALPOL GLASS"></a>'
 branding = (
     f'<div class="branding">{logo}'
-    '<a class="brand-tagline" href="http://italpolglass.pl/" lang="en">'
+    '<a class="brand-tagline" href="firma.html" lang="en">'
     'BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>'
 )
 contact = '<a href="tel:+48608119225">PL &nbsp; +48 608 119 225</a> <a href="tel:+393355622250">IT &nbsp; +39 335 562 2250</a> <a href="mailto:italpol@italpolglass.it">italpol@italpolglass.it</a> <a href="mailto:italpolglass@italpolglass.pl">italpolglass@italpolglass.pl</a>'
@@ -82,7 +82,7 @@ def page(key, title, desc, body):
 <title>{title} | ITALPOL GLASS</title><meta name="description" content="{escape(desc)}">
 <meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
 <body><header>
-<div class="top site-tagline"><a href="http://italpolglass.pl/" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
+<div class="top site-tagline"><a href="firma.html" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
 <div class="wrap bar">{logo}<div class="header-phones">
 <a href="tel:+393355622250"><span>Włochy</span> +39 335 562 2250</a>
 <a href="tel:+48608119225"><span>Polska</span> +48 608 119 225</a>

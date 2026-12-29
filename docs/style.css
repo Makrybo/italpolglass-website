@@ -163,7 +163,9 @@ footer .wrap{display:grid}
 }
 
 
-.site-tagline{text-align:center;padding:9px 16px;font-weight:800;letter-spacing:.13em}
+.site-tagline{padding:0;text-align:center;font-size:clamp(11px,2.4vw,36px);font-weight:800;letter-spacing:.13em}
+.site-tagline a{display:block;width:100%;padding:10px 12px;font-weight:inherit}
+.site-tagline a:focus-visible{outline:2px solid white;outline-offset:-4px}
 .header-phones{display:flex;gap:24px;color:#80132a}
 .header-phones a{white-space:nowrap;font-variant-numeric:tabular-nums}
 .header-phones span{display:block;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase}
@@ -184,7 +186,7 @@ footer .wrap{display:grid}
 #menu .nav-contact,#menu .nav-contact:hover{background:white;color:#80132a;margin-left:10px}
 #menu .nav-contact:hover{text-decoration:underline}
 @media (max-width:850px){
-  .site-tagline{font-size:10px;letter-spacing:.08em}
+  .site-tagline{letter-spacing:.08em}
   .header-phones{gap:4px;flex-direction:column;font-size:12px}
   .header-phones span{display:inline;margin-right:3px;font-size:.6rem}
   #toggle{display:flex;justify-content:space-between;width:88%;margin:auto;padding:12px 0;border:0;background:transparent;color:white;font-weight:700}
