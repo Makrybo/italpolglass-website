@@ -1,10 +1,27 @@
 const menuButton = document.querySelector('#toggle');
+const menu = document.querySelector('#menu');
+const navGroups = [...menu.querySelectorAll('details')];
+
 menuButton.onclick = () => {
-  const open = document.querySelector('nav').classList.toggle('open');
+  const open = menu.classList.toggle('open');
   menuButton.setAttribute('aria-expanded', open);
+  if (!open) navGroups.forEach(group => group.open = false);
 };
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+for (const group of navGroups) {
+  group.addEventListener('toggle', () => {
+    if (group.open) navGroups.filter(other => other !== group).forEach(other => other.open = false);
+  });
+}
+document.addEventListener('click', event => {
+  for (const group of navGroups) if (!group.contains(event.target)) group.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const openGroup = navGroups.find(group => group.open);
+  if (openGroup) {
+    openGroup.open = false;
+    openGroup.querySelector('summary').focus();
+  } else if (menuButton.getAttribute('aria-expanded') === 'true') {
     menuButton.click();
     menuButton.focus();
   }

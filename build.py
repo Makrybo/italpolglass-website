@@ -28,7 +28,7 @@ logo = '<a class="logo" href="index.html" aria-label="ITALPOL GLASS – Strona g
 branding = (
     f'<div class="branding">{logo}'
     '<a class="brand-tagline" href="http://italpolglass.pl/" lang="en">'
-    'BUISNESS PROMOTER IN THE GLASS INDUSTRY</a></div>'
+    'BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>'
 )
 contact = '<a href="tel:+48608119225">PL &nbsp; +48 608 119 225</a> <a href="tel:+393355622250">IT &nbsp; +39 335 562 2250</a> <a href="mailto:italpol@italpolglass.it">italpol@italpolglass.it</a> <a href="mailto:italpolglass@italpolglass.pl">italpolglass@italpolglass.pl</a>'
 
@@ -57,17 +57,39 @@ def slug(p):
 
 
 def page(key, title, desc, body):
-    menu = "".join(
-        link(i + ".html", "RCN" if i == "rcn" else v, "current" if i == key else "")
-        for i, v in nav.items()
+    def nav_link(route, label):
+        current = ' aria-current="page"' if key == route else ""
+        return f'<a href="{route}.html"{current}>{label}</a>'
+
+    def nav_group(label, entries):
+        active = ' class="nav-active"' if key in dict(entries) else ""
+        children = "".join(nav_link(route, name) for route, name in entries)
+        return f'<details{active}><summary>{label}</summary><div class="nav-drop">{children}</div></details>'
+
+    menu = (
+        nav_link("index", "Start")
+        + nav_group("BOVONE", [("bovone", "Szkło"), ("bovone-kamien", "Kamień")])
+        + nav_link("rcn", "RCN")
+        + nav_link("skillglass", "SKILLGLASS")
+        + nav_group("Oferta", [(route, nav[route]) for route in ("pozostali", "uzywane", "katalogi")])
+        + nav_link("firma", "O firmie")
+        + '<a class="search" href="maszyny.html" aria-label="Wyszukaj maszyny"></a>'
+        + '<a class="nav-contact" href="kontakt.html">Kontakt</a>'
     )
     (out / (key + ".html")).write_text(
         f"""<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | ITALPOL GLASS</title><meta name="description" content="{escape(desc)}">
 <meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><header><div class="top"><div class="wrap"><span>Wersja demonstracyjna</span>{contact.split('</a>')[0]}</a></div></div>
-<div class="wrap bar">{branding}<nav id="menu">{menu}</nav><a class="search" href="maszyny.html" aria-label="Wyszukaj maszyny"></a><button aria-controls="menu" aria-expanded="false" id="toggle">Menu ☰</button></div></header>
+<body><header>
+<div class="top site-tagline"><a href="http://italpolglass.pl/" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
+<div class="wrap bar">{logo}<div class="header-phones">
+<a href="tel:+393355622250"><span>Włochy</span> +39 335 562 2250</a>
+<a href="tel:+48608119225"><span>Polska</span> +48 608 119 225</a>
+</div></div>
+<div class="nav-band">
+<button aria-controls="menu" aria-expanded="false" id="toggle">Menu <span aria-hidden="true">☰</span></button>
+<nav id="menu" class="wrap" aria-label="Menu główne">{menu}</nav></div></header>
 <main>{body}</main><footer><div class="wrap">{branding}<div>Jarosław Strejczek<br>Cesena, Włochy</div><div>{contact}</div><div>{link('maszyny.html','Wszystkie maszyny')}{link('zrodla.html','Źródła i materiały')}Wersja demonstracyjna</div></div></footer></body></html>"""
     )
 
