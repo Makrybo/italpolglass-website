@@ -222,20 +222,40 @@ footer .wrap{display:grid}
   background:linear-gradient(100deg,#530416,#730717 48%,#41080c);
 }
 .hero:has(.slide.service-slide:not([hidden]))::after{
-  background:linear-gradient(90deg,#530416f5,#730717d9 26%,#73071780 44%,transparent max(50%,calc(98% - 840px)));
+  background:linear-gradient(90deg,#530416f5,#730717d9 26%,#730717ed 39%,#730717aa 46%,transparent max(52%,calc(98% - 840px)));
 }
 .slide.service-slide{
-  inset:0 2% 0 auto;
+  inset:50% 2% auto auto;
+  transform:translateY(-50%);
   width:min(62%,1080px);
+  height:auto;
+  aspect-ratio:1200 / 630;
+  container-type:inline-size;
   padding:0;
-  object-fit:contain;
-  object-position:center;
   background:transparent;
 }
+.service-artwork{display:block;width:100%;height:auto}
+.service-brand,.service-region{
+  position:absolute;
+  display:grid;
+  align-content:center;
+  background:linear-gradient(130deg,#a7000c,#530409);
+}
+.service-brand{inset:1.3% auto auto 0;width:33%;height:15.5%;padding:0 12% 0 4%}
+.service-brand img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
+.service-region{
+  inset:81.25% 0 auto 87.4%;
+  height:15%;
+  padding:0 3px;
+  color:white;
+  font-size:1.4cqw;
+  line-height:1.12;
+  font-weight:800;
+}
 @media(max-width:1000px){
-  .slide.service-slide{inset:0 auto auto 0;width:100%;height:auto}
+  .slide.service-slide{inset:0 auto auto 0;transform:none;width:100%}
   .hero:has(.slide.service-slide:not([hidden]))::after{background:none}
-  .hero:has(.service-slide:not([hidden])) .wrap{padding-top:calc(56.25vw + 20px)}
+  .hero:has(.service-slide:not([hidden])) .wrap{padding-top:calc(52.5vw + 20px)}
 }
 
 #menu .menu-brand{font-size:1.04em;line-height:1}
