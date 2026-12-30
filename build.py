@@ -76,10 +76,10 @@ supplementary_brands = {
                         "https://www.mazzaroppi.com/en/tp-advance/"
                     ]
                 ],
-                "https://vidrioperfil.com/media/images/24-1/Horno_templado_cristalerias_medianas_grandes_TP_ADVANCED.jpg",
+                "https://www.mazzaroppi.com/wp-content/uploads/2020/05/TEMPERING-MEDIUM-MACHINE-2-370x218.jpg",
                 "Piec TP Advanced",
-                "https://www.vidrioperfil.com/es-es/horno-de-templado-para-cristalerias-medianas-y-grandes-tp-advanced-de-mazzaroppi",
-                "Zdjęcie: Vidrioperfil"
+                "https://www.mazzaroppi.com/en/tp-advance/",
+                "Zdjęcie: Mazzaroppi"
             ],
             [
                 "Gięcie i hartowanie",
@@ -90,10 +90,10 @@ supplementary_brands = {
                         "https://www.mazzaroppi.com/en/tc-en/"
                     ]
                 ],
-                "",
-                "",
-                "",
-                ""
+                "https://www.mazzaroppi.com/wp-content/uploads/2022/02/forno-TC-320-2-370x218.jpg",
+                "Piec TC do gięcia i hartowania szkła",
+                "https://www.mazzaroppi.com/en/tc-en/",
+                "Zdjęcie: Mazzaroppi"
             ],
             [
                 "Laminowanie szkła EVA",
@@ -108,10 +108,10 @@ supplementary_brands = {
                         "https://www.mazzaroppi.com/en/lm-en/"
                     ]
                 ],
-                "",
-                "",
-                "",
-                ""
+                "https://www.mazzaroppi.com/wp-content/uploads/2022/02/LM_NO-LOGO2-Copia-370x218.jpg",
+                "Piec z serii LM do laminowania szkła",
+                "https://www.mazzaroppi.com/en/lm-en/",
+                "Zdjęcie: Mazzaroppi"
             ],
             [
                 "Test Heat Soak",
@@ -122,10 +122,10 @@ supplementary_brands = {
                         "https://www.mazzaroppi.com/en/hst-en/"
                     ]
                 ],
-                "",
-                "",
-                "",
-                ""
+                "https://www.mazzaroppi.com/wp-content/uploads/2022/02/hst-2-370x218.jpg",
+                "Urządzenie HST do testu Heat Soak",
+                "https://www.mazzaroppi.com/en/hst-en/",
+                "Zdjęcie: Mazzaroppi"
             ]
         ]
     ],
