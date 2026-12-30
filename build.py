@@ -96,8 +96,16 @@ def page(key, title, desc, body):
     )
 
 
-def intro(title, desc, label="ITALPOL GLASS"):
-    return f'<section class="wrap intro"><small>{label}</small><h1>{title}</h1><p>{desc}</p></section>'
+def intro(title, desc, label="ITALPOL GLASS", *, illustration=None):
+    copy = f'<small>{label}</small><h1>{title}</h1><p>{desc}</p>'
+    if illustration:
+        src, width, height = illustration
+        return (
+            f'<section class="wrap intro intro-illustrated"><div class="intro-copy">{copy}</div>'
+            f'<img class="intro-illustration" src="{src}" width="{width}" height="{height}" alt="">'
+            '</section>'
+        )
+    return f'<section class="wrap intro">{copy}</section>'
 
 
 def photo(p):
@@ -329,7 +337,8 @@ page(
     "bovone",
     "BOVONE Szkło",
     bovone_overview,
-    intro("BOVONE Szkło", bovone_overview) + technology_guide(bovone_groups),
+    intro("BOVONE Szkło", bovone_overview, illustration=("bovone-szklo-ikona.svg", 320, 160))
+    + technology_guide(bovone_groups),
 )
 stone_groups = [
     (
@@ -379,7 +388,7 @@ page(
     "bovone-serwis",
     service_title,
     service_summary,
-    intro(service_title, service_summary)
+    intro(service_title, service_summary, illustration=("makrybo-serwis-ikony.webp", 720, 240))
     + """
 <section class="wrap service-page">
   <h2>Naprawy i remonty maszyn BOVONE</h2>
@@ -391,14 +400,10 @@ page(
     <li><strong>Relokacja.</strong> Demontaż, transport i ponowny montaż maszyn do obróbki szkła według uzgodnionego zakresu.</li>
     <li><strong>Części i narzędzia.</strong> Dobór do modelu maszyny według <a href="https://www.makrybo.pl/sprzedaz-czesci-i-narzedzi-do-maszyn-bovone">oferty części i narzędzi BOVONE</a>.</li>
   </ul>
-  <div class="service-photos">
+  <div class="service-photos service-workshop-photo">
     <figure>
-      <img src="makrybo-original-van.webp" alt="Dwie osoby przed samochodem serwisowym MAKRYBO" width="1536" height="1152" loading="lazy">
-      <figcaption>Samochód serwisowy MAKRYBO</figcaption>
-    </figure>
-    <figure>
-      <img src="makrybo-warsztat.webp" alt="Stanowisko pracy i części w warsztacie MAKRYBO" loading="lazy">
-      <figcaption>Warsztat MAKRYBO · <a href="https://www.makrybo.pl/">Źródło zdjęcia</a></figcaption>
+      <img src="makrybo-warsztat-zespol.webp" alt="Przedstawiciele MAKRYBO i ITALPOL w warsztacie przy maszynach do obróbki szkła" width="1536" height="1152" loading="lazy">
+      <figcaption>Warsztat MAKRYBO</figcaption>
     </figure>
   </div>
   <h2>Jak zgłosić maszynę do serwisu?</h2>

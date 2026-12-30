@@ -331,14 +331,11 @@ footer .wrap{display:grid}
 .service-photos figcaption{padding:10px 14px}
 
 /* MAKRYBO: authentic workshop photo and technical service pictograms. */
-.service-section-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.service-section-heading h2{flex:1;min-width:min(100%,340px);margin:0}
-.service-tool-icons{display:block;width:clamp(150px,19vw,255px);height:auto;flex:none}
 .service-photos.service-workshop-photo{grid-template-columns:minmax(0,1fr);max-width:980px;margin:32px auto}
 .service-workshop-photo img{height:auto;aspect-ratio:auto;object-fit:contain}
-@media(max-width:600px){.service-section-heading{gap:12px}.service-tool-icons{width:180px}.service-photos.service-workshop-photo{margin:24px 0}}
+@media(max-width:600px){.service-photos.service-workshop-photo{margin:24px 0}}
 
-/* Shared editorial line drawings for the four introduction panels. */
+/* Shared layout for introduction illustrations. */
 .intro-illustrated{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32%);gap:clamp(24px,4vw,70px);align-items:center}
 .intro-illustrated .intro-copy{min-width:0}
 .intro-illustrated .intro-illustration{display:block;width:min(100%,365px);height:auto;justify-self:center;color:#9e1028;opacity:.76}
