@@ -84,7 +84,7 @@ def page(key, title, desc, body):
 <meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
 <body><header>
 <div class="top site-tagline"><a href="firma.html" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
-<div class="wrap bar"><div class="header-brand">{logo}<span class="header-signature">Jarosław Strejczyk</span></div>
+<div class="wrap bar"><div class="header-brand">{logo}<span class="header-signature">Jarosław Strejczek</span></div>
 <div class="header-phones">
 <a href="tel:+393355622250"><span>Włochy</span> +39 335 562 2250</a>
 <a href="tel:+48608119225"><span>Polska</span> +48 608 119 225</a>
@@ -574,7 +574,7 @@ page(
     + """
 <section class="wrap about-visit" aria-labelledby="about-visit-title">
   <div class="about-visit-copy">
-    <small>Jarosław Strejczyk · ITALPOL GLASS</small>
+    <small>Jarosław Strejczek · ITALPOL GLASS</small>
     <h2 id="about-visit-title">Zobacz maszynę w pracy, zanim ją wybierzesz</h2>
     <p>Opowiedz mi, jakie szkło obrabiasz i co chcesz usprawnić w produkcji. Pomogę Ci dobrać maszynę do Twoich detali, tempa pracy i miejsca w zakładzie. Wyjaśnię też, które opcje wyposażenia przydadzą Ci się w codziennej pracy.</p>
     <p>Jeśli chcesz zobaczyć technologię z bliska, pomogę Ci uzgodnić wizytę u producenta we Włoszech. Oprowadzę Cię po fabryce, pokażę, jak działa maszyna, i pomogę zadać technikom pytania dotyczące Twojej produkcji.</p>
@@ -587,7 +587,7 @@ page(
     <a class="btn" href="kontakt.html">Porozmawiajmy o Twojej produkcji →</a>
   </div>
   <div class="about-greeting">
-    <img class="about-portrait" src="jaroslaw-powitanie-obraczka.webp" alt="Jarosław Strejczyk w geście powitania" width="598" height="800">
+    <img class="about-portrait" src="jaroslaw-powitanie-obraczka.webp" alt="Jarosław Strejczek w geście powitania" width="598" height="800">
     <details>
       <summary><span class="about-wave" aria-hidden="true">👋</span> Przywitaj się z Jarosławem</summary>
       <div class="about-message">
