@@ -546,11 +546,47 @@ simple(
     "Obecnie brak potwierdzonych ogłoszeń. W zapytaniu podaj rodzaj maszyny, oczekiwany rocznik, zakres grubości szkła i budżet.",
     offer("Maszyny używane"),
 )
-simple(
+about_intro = (
+    "ITALPOL GLASS reprezentuje w Polsce włoskich producentów maszyn do obróbki szkła. "
+    "Jarosław Strejczyk pomaga klientom przejść od wyboru technologii do rozmów z producentem."
+)
+page(
     "firma",
-    "Jarosław Strejczek prowadzi ITALPOL GLASS w Cesenie we Włoszech. Na rynku polskim reprezentuje BOVONE, RCN SOLUTIONS i SKILLGLASS.",
-    "<h2>Jak przygotować zapytanie?</h2><p>Podaj minimalne i maksymalne wymiary tafli, rodzaj szkła oraz liczbę elementów na zmianę. Przy obróbce pod okucia dołącz rysunek z wymiarami otworów i wycięć.</p>"
-    + link("kontakt.html", "Kontakt →"),
+    "O firmie",
+    about_intro,
+    intro("O firmie", about_intro)
+    + """
+<section class="wrap about-visit" aria-labelledby="about-visit-title">
+  <div class="about-visit-copy">
+    <small>Jarosław Strejczyk · ITALPOL GLASS</small>
+    <h2 id="about-visit-title">Zobacz maszynę w pracy, zanim ją wybierzesz</h2>
+    <p>Opowiedz Jarosławowi, jakie szkło obrabiasz i co chcesz usprawnić w produkcji. Pomoże dobrać maszynę do Twoich detali, tempa pracy i miejsca w zakładzie. Wyjaśni też, które opcje wyposażenia przydadzą się w codziennej pracy.</p>
+    <p>Jeśli chcesz zobaczyć technologię z bliska, Jarosław pomoże uzgodnić wizytę u producenta we Włoszech. Oprowadzi Cię po fabryce, pokaże, jak działa maszyna, i pomoże zadać technikom pytania dotyczące Twojej produkcji.</p>
+    <p>Po wizycie możesz omówić z nim konfigurację i kolejne kroki. Masz jedną osobę do kontaktu przez cały proces doboru.</p>
+    <div class="about-brands">
+      <a href="bovone.html">BOVONE</a>
+      <a href="rcn.html">RCN SOLUTIONS</a>
+      <a href="skillglass.html">SKILLGLASS</a>
+    </div>
+    <a class="btn" href="kontakt.html">Porozmawiajmy o Twojej produkcji →</a>
+  </div>
+  <div class="about-greeting">
+    <img class="about-portrait" src="jaroslaw-powitanie.webp" alt="Jarosław Strejczyk w geście powitania" width="595" height="800">
+    <details>
+      <summary><span class="about-wave" aria-hidden="true">👋</span> Przywitaj się z Jarosławem</summary>
+      <div class="about-message">
+        <p>Dzień dobry, zapraszam do rozmowy! Opowiedz mi o swoim zakładzie. Wspólnie ustalimy, jaką maszynę warto zobaczyć w pracy.</p>
+        <a href="tel:+48608119225">Zadzwoń · +48 608 119 225</a>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="wrap about-request">
+  <h2>Jak przygotować zapytanie?</h2>
+  <p>Podaj rodzaj szkła, najmniejszy i największy format tafli oraz liczbę elementów na zmianę. Przy obróbce pod okucia dołącz rysunek z wymiarami otworów i wycięć.</p>
+  <p>ITALPOL GLASS · Cesena, Włochy</p>
+</section>
+""",
 )
 page(
     "zrodla",

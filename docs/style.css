@@ -295,3 +295,32 @@ footer .wrap{display:grid}
   font-weight:700;
   letter-spacing:.025em;
 }
+
+.about-visit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,70px)}
+.about-visit h2{margin-bottom:20px;max-width:16ch}
+.about-visit p,.about-request p{font-size:clamp(16px,1.3vw,19px)}
+.about-brands{display:flex;flex-wrap:wrap;gap:8px 20px;margin:26px 0;color:#9e1028;font-size:13px;font-weight:700}
+.about-brands a{text-decoration:underline;text-underline-offset:4px}
+.about-greeting{align-self:start;padding:22px;border-radius:20px;background:radial-gradient(ellipse at 50% 26%,#ab213b,#540717 72%);color:white}
+.about-portrait{display:block;width:min(100%,360px);height:auto;margin:auto}
+.about-greeting details{margin:0 auto;max-width:390px}
+.about-greeting summary{cursor:pointer;padding:12px 16px;background:white;color:#7e142a;border-radius:6px;font-weight:700}
+.about-message{padding:10px 4px 0}
+.about-message p{color:white;margin:6px 0 12px}
+.about-message a{color:white;text-decoration:underline;text-underline-offset:4px}
+.about-request{border-top:1px solid var(--line)}
+.about-request h2{font-size:clamp(25px,3vw,40px);margin-bottom:16px}
+@media (max-width:800px){
+  .about-visit{grid-template-columns:1fr}
+  .about-greeting{padding:16px}
+  .about-portrait{width:min(86%,300px)}
+}
+.about-wave{display:inline-block;margin-right:4px;transform-origin:75% 85%}
+@media (prefers-reduced-motion:no-preference){
+  .about-greeting details[open] .about-wave{animation:about-wave .6s ease-in-out 2}
+  @keyframes about-wave{
+    0%,100%{transform:rotate(0)}
+    30%{transform:rotate(20deg)}
+    70%{transform:rotate(-14deg)}
+  }
+}
