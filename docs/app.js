@@ -30,6 +30,8 @@ const hero = document.querySelector('.hero');
 if (hero) {
   const slides = [...hero.querySelectorAll('.slide')];
   const primary = hero.querySelector('.btn');
+  const heading = hero.querySelector('h1');
+  const defaultHeading = heading.innerHTML;
   const background = hero.querySelector('.hero-link');
   const caption = hero.querySelector('.controls a');
   const pause = hero.querySelector('.pause');
@@ -53,6 +55,8 @@ if (hero) {
     slide.hidden = false;
     hero.querySelector('small span').textContent = slide.dataset.brand;
     hero.querySelector('p').textContent = slide.dataset.description;
+    if (slide.dataset.heading) heading.textContent = slide.dataset.heading;
+    else heading.innerHTML = defaultHeading;
     primary.textContent = (slide.dataset.cta || 'Poznaj ' + slide.dataset.brand) + '  →';
     primary.href = background.href = caption.href = slide.dataset.url;
     caption.textContent = (slide.dataset.caption || slide.alt) + ' →';

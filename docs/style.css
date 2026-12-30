@@ -217,45 +217,38 @@ footer .wrap{display:grid}
 .service-page li{margin:8px 0}
 .service-page a:not(.btn){color:#9e1028;text-decoration:underline}
 
-/* Keep the carousel controls shared and fade only the edge of the service artwork. */
-.hero:has(.service-slide:not([hidden])){
-  background:linear-gradient(100deg,#530416,#730717 48%,#41080c);
-}
+/* Fourth slide: shared red fade on the left, with clear vehicle artwork. */
+.hero:has(.service-slide:not([hidden])){background:#560216}
 .hero:has(.slide.service-slide:not([hidden]))::after{
-  background:linear-gradient(90deg,#530416f5,#730717d9 26%,#730717ed 39%,#730717aa 46%,transparent max(52%,calc(98% - 840px)));
+  background:linear-gradient(90deg,#560216 0%,#810620ed 32%,#78051aa1 47%,transparent 68%),linear-gradient(transparent 65%,#230410d9);
+  background-size:64% 82%,100% 100%;
+  background-position:left bottom;
+  background-repeat:no-repeat;
 }
 .slide.service-slide{
-  inset:50% 2% auto auto;
-  transform:translateY(-50%);
-  width:min(62%,1080px);
-  height:auto;
-  aspect-ratio:1200 / 630;
-  container-type:inline-size;
+  inset:0 0 0 auto;
+  width:78%;
+  height:100%;
   padding:0;
   background:transparent;
 }
-.service-artwork{display:block;width:100%;height:auto}
-.service-brand,.service-region{
-  position:absolute;
-  display:grid;
-  align-content:center;
-  background:linear-gradient(130deg,#a7000c,#530409);
-}
-.service-brand{inset:1.3% auto auto 0;width:33%;height:15.5%;padding:0 12% 0 4%}
-.service-brand img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
-.service-region{
-  inset:81.25% 0 auto 87.4%;
-  height:15%;
-  padding:0 3px;
-  color:white;
-  font-size:1.4cqw;
-  line-height:1.12;
-  font-weight:800;
-}
+.service-artwork{display:block;width:100%;height:100%;object-fit:contain;object-position:right center}
+.hero:has(.service-slide:not([hidden])) .wrap{padding-top:clamp(52px,6vw,105px)}
+.hero:has(.service-slide:not([hidden])) :is(small,h1,p,.actions){width:38%;margin-right:auto}
+.hero:has(.service-slide:not([hidden])) h1{font-size:clamp(32px,3.8vw,64px);line-height:1.04}
+.hero:has(.service-slide:not([hidden])) p{max-width:none;min-height:0}
+.hero:has(.service-slide:not([hidden])) .actions{margin-top:24px;display:flex}
+.hero:has(.service-slide:not([hidden])) .outline{display:none}
 @media(max-width:1000px){
-  .slide.service-slide{inset:0 auto auto 0;transform:none;width:100%}
-  .hero:has(.slide.service-slide:not([hidden]))::after{background:none}
-  .hero:has(.service-slide:not([hidden])) .wrap{padding-top:calc(52.5vw + 20px)}
+  .slide.service-slide{inset:0 auto auto 0;width:100%;height:auto;aspect-ratio:2/1}
+  .service-artwork{object-fit:contain;object-position:center}
+  .hero:has(.slide.service-slide:not([hidden]))::after{
+    background:linear-gradient(180deg,transparent 0,transparent 44vw,#560216 51vw,#810620 100%);
+  }
+  .hero:has(.service-slide:not([hidden])) .wrap{padding-top:calc(50vw + 16px)}
+  .hero:has(.service-slide:not([hidden])) :is(small,h1,p,.actions){width:100%;margin-right:0}
+  .hero:has(.service-slide:not([hidden])) h1{font-size:clamp(30px,5.5vw,52px);margin:18px 0}
+  .hero:has(.service-slide:not([hidden])) .actions{margin-bottom:28px}
 }
 
 #menu .menu-brand{font-size:1.04em;line-height:1}
