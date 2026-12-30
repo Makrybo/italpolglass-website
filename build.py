@@ -57,9 +57,236 @@ def slug(p):
 
 
 supplementary_brands = {
-    "mazzaroppi": ("Mazzaroppi", "MAZZAROPPI ENGINEERING", "Piece do gięcia i hartowania szkła."),
-    "maroso": ("Maroso", "MAROSO", "Urządzenia do transportu, manipulacji i magazynowania szkła."),
-    "lovati": ("Lovati", "LOVATI FRATELLI", "Maszyny do obróbki szkła."),
+    "mazzaroppi": [
+        "Mazzaroppi",
+        "MAZZAROPPI ENGINEERING",
+        "Piece i instalacje do obróbki cieplnej szkła: hartowanie płaskich tafli, gięcie, laminowanie EVA i testy Heat Soak.",
+        "https://www.mazzaroppi.com/en/products/",
+        [
+            [
+                "Hartowanie szkła płaskiego",
+                "Piece dla zakładów o różnej wydajności. TP Compact jest przeznaczony dla mniejszych i średnich zakładów, a TP Advanced dla większych formatów i produkcji przemysłowej.",
+                [
+                    [
+                        "TP Compact",
+                        "https://www.mazzaroppi.com/en/tp-compact-en/"
+                    ],
+                    [
+                        "TP Advanced",
+                        "https://www.mazzaroppi.com/en/tp-advance/"
+                    ]
+                ],
+                "https://vidrioperfil.com/media/images/24-1/Horno_templado_cristalerias_medianas_grandes_TP_ADVANCED.jpg",
+                "Piec TP Advanced",
+                "https://www.vidrioperfil.com/es-es/horno-de-templado-para-cristalerias-medianas-y-grandes-tp-advanced-de-mazzaroppi",
+                "Zdjęcie: Vidrioperfil"
+            ],
+            [
+                "Gięcie i hartowanie",
+                "Linie do szkła giętego i hartowanego, dostosowywane do wymaganej krzywizny oraz zastosowania w architekturze, wyposażeniu wnętrz lub motoryzacji.",
+                [
+                    [
+                        "Linie do gięcia i hartowania",
+                        "https://www.mazzaroppi.com/en/tc-en/"
+                    ]
+                ],
+                "",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Laminowanie szkła EVA",
+                "Piece do łączenia tafli za pomocą folii EVA. LM Tower pozwala organizować pracę na niezależnych platformach.",
+                [
+                    [
+                        "LM Revolution",
+                        "https://www.mazzaroppi.com/en/lm-en/"
+                    ],
+                    [
+                        "LM Tower",
+                        "https://www.mazzaroppi.com/en/lm-en/"
+                    ]
+                ],
+                "",
+                "",
+                "",
+                ""
+            ],
+            [
+                "Test Heat Soak",
+                "Urządzenia do kontrolowanego cyklu cieplnego szkła hartowanego; do kontroli jakości i dokumentowania przebiegu testu.",
+                [
+                    [
+                        "HST",
+                        "https://www.mazzaroppi.com/en/hst-en/"
+                    ]
+                ],
+                "",
+                "",
+                "",
+                ""
+            ]
+        ]
+    ],
+    "maroso": [
+        "Maroso",
+        "MAROSO",
+        "Autoklawy przemysłowe do laminowania szkła płaskiego, giętego i specjalnego, projektowane pod konkretną linię produkcyjną.",
+        "https://maroso.it/autoclavi/?lang=en",
+        [
+            [
+                "Autoklawy do laminowania szkła",
+                "Komory ciśnieniowe z kontrolą temperatury i ciśnienia w kolejnych fazach cyklu. Przeznaczone do szkła laminowanego stosowanego w budownictwie, wnętrzach i motoryzacji.",
+                [
+                    [
+                        "Autoklawy do szkła",
+                        "https://maroso.it/autoclavi/?lang=en"
+                    ]
+                ],
+                "https://maroso.it/wp-content/uploads/2020/11/download-1-copia.png",
+                "Autoklaw MAROSO do szkła",
+                "https://maroso.it/autoclavi/?lang=en",
+                "Zdjęcie: MAROSO"
+            ],
+            [
+                "Instalacje na zamówienie",
+                "Dobór średnicy i długości komory, wsadu, wózków, systemów chłodzenia i zasilania oraz integracji z linią laminowania. Rozwiązanie dobierane indywidualnie, nie według sztywnych modeli katalogowych.",
+                [
+                    [
+                        "Konfiguracja autoklawu",
+                        "https://maroso.it/autoclavi/?lang=en"
+                    ]
+                ],
+                "https://maroso.it/wp-content/uploads/2020/11/IMG_3826-copia.png",
+                "Przykładowa instalacja MAROSO",
+                "https://maroso.it/autoclavi/?lang=en",
+                "Zdjęcie: MAROSO"
+            ],
+            [
+                "Kontrola i rejestracja cyklu",
+                "System sterowania może uwzględniać zapisy parametrów procesu i połączenie z infrastrukturą informatyczną klienta. Dobór wyposażenia zależy od projektu.",
+                [
+                    [
+                        "Informacje techniczne",
+                        "https://maroso.it/autoclavi/?lang=en"
+                    ]
+                ],
+                "",
+                "",
+                "",
+                ""
+            ]
+        ]
+    ],
+    "lovati": [
+        "Lovati",
+        "LOVATI",
+        "Maszyny do obróbki szkła o kształtach nieregularnych, od ręcznych szlifierek i fazowarek po centra CNC, wiercenie, frezowanie i automatyzację.",
+        "https://www.lovatif.com/en",
+        [
+            [
+                "Centra obróbcze CNC",
+                "Centra do szlifowania i polerowania krawędzi oraz innych operacji zależnie od modelu. W ofercie producenta są konfiguracje wielowrzecionowe oraz 3-, 4- i 5-osiowe.",
+                [
+                    [
+                        "LYNX",
+                        "https://www.lovatif.com/en/products/cnc"
+                    ],
+                    [
+                        "BEM",
+                        "https://www.lovatif.com/en/products/cnc/bem-3-axis-cnc"
+                    ],
+                    [
+                        "IZAR",
+                        "https://www.lovatif.com/en/products/cnc"
+                    ],
+                    [
+                        "ZEPHYR",
+                        "https://www.lovatif.com/en/products/cnc"
+                    ],
+                    [
+                        "CONCEPT",
+                        "https://www.lovatif.com/en/products/cnc"
+                    ],
+                    [
+                        "GROOVE",
+                        "https://www.lovatif.com/en/products/cnc"
+                    ]
+                ],
+                "https://www.lovatif.com/public/UserFiles/Image/BEM.jpg",
+                "Centrum CNC BEM",
+                "https://www.lovatif.com/en/products/cnc/bem-3-axis-cnc",
+                "Zdjęcie: LOVATI"
+            ],
+            [
+                "Wiercenie, frezowanie i narożniki",
+                "Wiertarki i frezarki do otworów, wycięć i obróbki narożników. Maszyny ALCOR i RIGEL oraz specjalistyczne centra narożnikowe SOLO i TWIN07.",
+                [
+                    [
+                        "ALCOR 100",
+                        "https://www.lovatif.com/en/products/drillers-routers"
+                    ],
+                    [
+                        "RIGEL",
+                        "https://www.lovatif.com/en/products/drillers-routers"
+                    ],
+                    [
+                        "SOLO",
+                        "https://www.lovatif.com/en/products/cnc-for-corners"
+                    ],
+                    [
+                        "TWIN07",
+                        "https://www.lovatif.com/en/products/cnc-for-corners"
+                    ]
+                ],
+                "https://www.lovatif.com/public/UserFiles/Image/ALCOR-100.jpg",
+                "Maszyna CNC ALCOR 100",
+                "https://www.lovatif.com/en/products/drillers-routers",
+                "Zdjęcie: LOVATI"
+            ],
+            [
+                "Szlifowanie i fazowanie szkła kształtowego",
+                "Ręczne i półautomatyczne urządzenia do obróbki nietypowych tafli; DIMAPRO automatyzuje obróbkę z wykorzystaniem szablonu.",
+                [
+                    [
+                        "ARIES",
+                        "https://www.lovatif.com/en/products/macchine-semiautomatiche-e-manuali/aries-manual-edger"
+                    ],
+                    [
+                        "VELA",
+                        "https://www.lovatif.com/en/products/semiautomatic-and-manual-machines"
+                    ],
+                    [
+                        "DIMAPRO",
+                        "https://www.lovatif.com/en/products/automatic-machines-with-template"
+                    ]
+                ],
+                "https://www.lovatif.com/public/UserFiles/Image/DIMAPRO.jpg",
+                "Szlifierka automatyczna DIMAPRO",
+                "https://www.lovatif.com/en/products/automatic-machines-with-template",
+                "Zdjęcie: LOVATI"
+            ],
+            [
+                "Załadunek i rozładunek",
+                "Systemy obsługi tafli CARGO wspomagają przekładanie szkła z pozycji pionowej na poziomą i automatyzację pracy linii.",
+                [
+                    [
+                        "CARGO",
+                        "https://www.lovatif.com/en/products/caricatori-scaricatori/cargo-numerical-control-loading-unloading-unit"
+                    ],
+                    [
+                        "CARGO A",
+                        "https://www.lovatif.com/en/products/loading-unloading-units"
+                    ]
+                ],
+                "",
+                "",
+                "",
+                ""
+            ]
+        ]
+    ]
 }
 
 
@@ -79,11 +306,11 @@ def page(key, title, desc, body):
         + nav_link("rcn", '<span class="menu-brand menu-brand-rcn">RCN</span>')
         + nav_link("skillglass", '<span class="menu-brand menu-brand-skillglass">SKILLGLASS</span>')
         + "".join(
-            f'<a href="pozostali.html#{slug}"><span class="menu-brand menu-brand-{slug}">{label}</span></a>'
-            for slug, (label, _, _) in supplementary_brands.items()
+            nav_link(slug, f'<span class="menu-brand menu-brand-{slug}">{label}</span>')
+            for slug, (label, _, _, _, _) in supplementary_brands.items()
         )
         + nav_link("bovone-serwis", "MAKRYBO")
-        + nav_group("Oferta", [(route, nav[route]) for route in ("pozostali", "uzywane", "katalogi")])
+        + nav_group("Oferta", [(route, nav[route]) for route in ("uzywane", "katalogi")])
         + nav_link("firma", "O firmie")
         + '<a class="search" href="maszyny.html" aria-label="Wyszukaj maszyny"></a>'
         + '<a class="nav-contact" href="kontakt.html">Kontakt</a>'
@@ -549,14 +776,44 @@ simple(
     "ITALPOL GLASS · Jarosław Strejczek · Cesena, Włochy",
     contact + offer("Maszyny do szkła"),
 )
+def supplementary_guide(key):
+    label, name, description, website, groups = supplementary_brands[key]
+    sections = []
+    for title, summary, models, image, alt, photo_url, photo_credit in groups:
+        picture = ""
+        if image:
+            picture = (
+                f'<a href="{escape(photo_url)}"><img class="bovone-thumb" src="{escape(image)}" '
+                f'alt="{escape(alt)}" width="160" height="90" loading="lazy"></a>'
+                f'<div><small>{escape(photo_credit)}</small></div>'
+            )
+        model_links = "".join(f'<li>{link(url, escape(model))}</li>' for model, url in models)
+        sections.append(
+            f'<article class="bovone-group"><div><h2>{escape(title)}</h2>{picture}</div>'
+            f'<div><p>{escape(summary)}</p><ul>{model_links}</ul>'
+            f'<div class="bovone-source">{link(models[0][1], "Oferta producenta ↗")}</div></div></article>'
+        )
+    return (
+        f'<section class="wrap bovone-guide" aria-label="Technologie {escape(name)}">'
+        + "".join(sections)
+        + '<p>Zakres wyposażenia i aktualną dostępność potwierdzamy indywidualnie.</p>'
+        + '<div class="actions">' + offer(name) + link(website, "Strona producenta ↗", "outline")
+        + '</div></section>'
+    )
+
+
+for key, (_, name, description, _, _) in supplementary_brands.items():
+    page(key, name, description, intro(name, description) + supplementary_guide(key))
+
+
+# Zachowujemy starsze adresy z kotwicami; menu prowadzi do zakładek marek.
 simple(
     "pozostali",
-    "Marki z archiwalnej oferty ITALPOL GLASS. Aktualność oferty i dostępność urządzeń wymagają potwierdzenia.",
+    "Katalog producentów. Aktualność oferty i dostępność urządzeń wymagają potwierdzenia.",
     "".join(
-        f'<article class="supplementary-brand" id="{slug}"><h2>{name}</h2><p>{description}</p>'
-        + link("mailto:italpol@italpolglass.it?subject=" + quote("Dostępność – " + name), "Zapytaj o dostępność →")
-        + "</article>"
-        for slug, (_, name, description) in supplementary_brands.items()
+        f'<article class="supplementary-brand" id="{key}"><h2>{escape(name)}</h2>'
+        f'<p>{escape(description)}</p>' + link(key + ".html", "Zobacz ofertę →") + "</article>"
+        for key, (_, name, description, _, _) in supplementary_brands.items()
     )
     + "".join(
         link("mailto:italpol@italpolglass.it?subject=" + quote("Dostępność – " + name), name + " →")
