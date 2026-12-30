@@ -251,6 +251,27 @@ footer .wrap{display:grid}
   .hero:has(.service-slide:not([hidden])) .actions{margin-bottom:28px}
 }
 
+/* Keep the actual vehicle photograph intact; retain the approved logo header. */
+.slide.service-slide{width:66%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.slide.service-slide[hidden]{display:none}
+.service-logo-strip{width:100%;aspect-ratio:10.3/1;overflow:hidden}
+.service-logo-strip img{display:block;width:100%;height:auto}
+.service-original-photo{
+  min-height:0;
+  object-fit:cover;
+  object-position:50% 72%;
+  mask-image:linear-gradient(90deg,transparent 0%,black 7%);
+}
+.hero:has(.slide.service-slide:not([hidden]))::after{
+  background-size:54% 82%,100% 100%;
+}
+@media(max-width:1000px){
+  .slide.service-slide{width:100%;aspect-ratio:1.75/1}
+  .service-original-photo{object-position:50% 68%;mask-image:none}
+  .hero:has(.service-slide:not([hidden])) .wrap{padding-top:calc(57.15vw + 16px)}
+  .hero:has(.slide.service-slide:not([hidden]))::after{background-size:100% 100%;background:linear-gradient(180deg,transparent 0,transparent 50vw,#560216 57.15vw,#810620 100%)}
+}
+
 #menu .menu-brand{font-size:1.04em;line-height:1}
 #menu .menu-brand-bovone{
   font-family:"Arial Black",Arial,sans-serif;
