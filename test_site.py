@@ -1,4 +1,5 @@
 from pathlib import Path
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 import re
 
@@ -8,7 +9,7 @@ for f in pages:
     assert "noindex" in html
     for target in re.findall('(?:href|src)="([^"]+)"', html):
         if ":" not in target:
-            assert (f.parent / target).exists(), target
+            assert (f.parent / urlsplit(target).path).exists(), target
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
         executable_path="/usr/bin/chromium", args=["--no-sandbox"]

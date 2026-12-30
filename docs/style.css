@@ -324,3 +324,8 @@ footer .wrap{display:grid}
     70%{transform:rotate(-14deg)}
   }
 }
+
+.service-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin:32px 0}
+.service-photos figure{margin:0;overflow:hidden;border:1px solid #e8dce0;border-radius:8px;background:#fff}
+.service-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.service-photos figcaption{padding:10px 14px}

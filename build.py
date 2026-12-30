@@ -68,9 +68,10 @@ def page(key, title, desc, body):
 
     menu = (
         nav_link("index", "Start")
-        + nav_group('<span class="menu-brand menu-brand-bovone">BOVONE</span>', [("bovone", "Szkło"), ("bovone-kamien", "Kamień"), ("bovone-serwis", "Serwis BOVONE w Polsce")])
+        + nav_group('<span class="menu-brand menu-brand-bovone">BOVONE</span>', [("bovone", "Szkło"), ("bovone-kamien", "Kamień")])
         + nav_link("rcn", '<span class="menu-brand menu-brand-rcn">RCN</span>')
         + nav_link("skillglass", '<span class="menu-brand menu-brand-skillglass">SKILLGLASS</span>')
+        + nav_link("bovone-serwis", "MAKRYBO")
         + nav_group("Oferta", [(route, nav[route]) for route in ("pozostali", "uzywane", "katalogi")])
         + nav_link("firma", "O firmie")
         + '<a class="search" href="maszyny.html" aria-label="Wyszukaj maszyny"></a>'
@@ -390,6 +391,16 @@ page(
     <li><strong>Relokacja.</strong> Demontaż, transport i ponowny montaż maszyn do obróbki szkła według uzgodnionego zakresu.</li>
     <li><strong>Części i narzędzia.</strong> Dobór do modelu maszyny według <a href="https://www.makrybo.pl/sprzedaz-czesci-i-narzedzi-do-maszyn-bovone">oferty części i narzędzi BOVONE</a>.</li>
   </ul>
+  <div class="service-photos">
+    <figure>
+      <img src="makrybo-original-van.webp" alt="Dwie osoby przed samochodem serwisowym MAKRYBO" width="1536" height="1152" loading="lazy">
+      <figcaption>Samochód serwisowy MAKRYBO</figcaption>
+    </figure>
+    <figure>
+      <img src="makrybo-warsztat.webp" alt="Stanowisko pracy i części w warsztacie MAKRYBO" loading="lazy">
+      <figcaption>Warsztat MAKRYBO · <a href="https://www.makrybo.pl/">Źródło zdjęcia</a></figcaption>
+    </figure>
+  </div>
   <h2>Jak zgłosić maszynę do serwisu?</h2>
   <p>Przygotuj model maszyny, zdjęcie tabliczki znamionowej, opis usterki, komunikaty ze sterowania i lokalizację zakładu.</p>
   <a class="btn" href="tel:+48608599985">Zadzwoń do MAKRYBO · +48 608 599 985</a>
