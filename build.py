@@ -378,7 +378,7 @@ page(
     "bovone-kamien",
     "BOVONE Kamień",
     stone_overview,
-    intro("BOVONE Kamień", stone_overview)
+    intro("BOVONE Kamień", stone_overview, illustration=("bovone-kamien-ikona.svg", 320, 160))
     + '<div class="wrap bovone-source">'
     + link("https://bovone.com/stone-division", "Pełna oferta BOVONE Stone Division ↗")
     + "</div>"
