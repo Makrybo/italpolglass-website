@@ -319,7 +319,7 @@ def page(key, title, desc, body):
         f"""<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | ITALPOL GLASS</title><meta name="description" content="{escape(desc)}">
-<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css?v={'katalogi' if key == 'katalogi' else 'menu-producenci'}"><script defer src="app.js"></script></head>
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css?v={'katalogi' if key in ('katalogi', 'uzywane') else 'menu-producenci'}"><script defer src="app.js"></script></head>
 <body><header>
 <div class="top site-tagline"><a href="firma.html" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
 <div class="wrap bar"><div class="header-brand">{logo}<span class="header-signature">Jarosław Strejczek</span></div>
@@ -865,10 +865,23 @@ simple(
         for name in ("RBB", "NUOVA OXIDAL", "MG STUDIO", "ALFEMA")
     ),
 )
-simple(
+used_intro = "Używane krawędziarki BOVONE z oferty MAKRYBO. Zapytaj o dostępność konkretnego egzemplarza."
+used_models = ("BOVONE ELB 10", "BOVONE ELB 10/45")
+used_cards = "".join(
+    f'<article class="catalog-card"><small>Krawędziarka do szkła</small><h2>{model}</h2>'
+    '<p>Dostępność do potwierdzenia. W zapytaniu poproś o rocznik, stan techniczny, wyposażenie i cenę.</p>'
+    + offer(f"{model} – maszyna używana")
+    + "</article>"
+    for model in used_models
+)
+page(
     "uzywane",
-    "Obecnie brak potwierdzonych ogłoszeń. W zapytaniu podaj rodzaj maszyny, oczekiwany rocznik, zakres grubości szkła i budżet.",
-    offer("Maszyny używane"),
+    nav["uzywane"],
+    used_intro,
+    intro(nav["uzywane"], used_intro)
+    + '<section class="wrap catalog-library" aria-label="Używane maszyny BOVONE">'
+    + f'<div class="catalog-grid">{used_cards}</div>'
+    + '<p class="links">' + link("https://www.facebook.com/makrybo", "Profil MAKRYBO na Facebooku →") + "</p></section>",
 )
 about_intro = (
     "ITALPOL GLASS reprezentuje w Polsce włoskich producentów maszyn do obróbki szkła. "
