@@ -56,6 +56,13 @@ def slug(p):
     )
 
 
+supplementary_brands = {
+    "mazzaroppi": ("Mazzaroppi", "MAZZAROPPI ENGINEERING", "Piece do gięcia i hartowania szkła."),
+    "maroso": ("Maroso", "MAROSO", "Urządzenia do transportu, manipulacji i magazynowania szkła."),
+    "lovati": ("Lovati", "LOVATI FRATELLI", "Maszyny do obróbki szkła."),
+}
+
+
 def page(key, title, desc, body):
     def nav_link(route, label):
         current = ' aria-current="page"' if key == route else ""
@@ -71,6 +78,10 @@ def page(key, title, desc, body):
         + nav_group('<span class="menu-brand menu-brand-bovone">BOVONE</span>', [("bovone", "Szkło"), ("bovone-kamien", "Kamień")])
         + nav_link("rcn", '<span class="menu-brand menu-brand-rcn">RCN</span>')
         + nav_link("skillglass", '<span class="menu-brand menu-brand-skillglass">SKILLGLASS</span>')
+        + "".join(
+            f'<a href="pozostali.html#{slug}"><span class="menu-brand menu-brand-{slug}">{label}</span></a>'
+            for slug, (label, _, _) in supplementary_brands.items()
+        )
         + nav_link("bovone-serwis", "MAKRYBO")
         + nav_group("Oferta", [(route, nav[route]) for route in ("pozostali", "uzywane", "katalogi")])
         + nav_link("firma", "O firmie")
@@ -81,7 +92,7 @@ def page(key, title, desc, body):
         f"""<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | ITALPOL GLASS</title><meta name="description" content="{escape(desc)}">
-<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css?v=menu-producenci"><script defer src="app.js"></script></head>
 <body><header>
 <div class="top site-tagline"><a href="firma.html" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
 <div class="wrap bar"><div class="header-brand">{logo}<span class="header-signature">Jarosław Strejczek</span></div>
@@ -542,19 +553,14 @@ simple(
     "pozostali",
     "Marki z archiwalnej oferty ITALPOL GLASS. Aktualność oferty i dostępność urządzeń wymagają potwierdzenia.",
     "".join(
-        link(
-            "mailto:italpol@italpolglass.it?subject=" + quote("Dostępność – " + n),
-            n + " →",
-        )
-        for n in [
-            "LOVATI FRATELLI",
-            "RBB",
-            "MAROSO",
-            "NUOVA OXIDAL",
-            "MG STUDIO",
-            "ALFEMA",
-            "MAZZAROPPI ENGINEERING",
-        ]
+        f'<article class="supplementary-brand" id="{slug}"><h2>{name}</h2><p>{description}</p>'
+        + link("mailto:italpol@italpolglass.it?subject=" + quote("Dostępność – " + name), "Zapytaj o dostępność →")
+        + "</article>"
+        for slug, (_, name, description) in supplementary_brands.items()
+    )
+    + "".join(
+        link("mailto:italpol@italpolglass.it?subject=" + quote("Dostępność – " + name), name + " →")
+        for name in ("RBB", "NUOVA OXIDAL", "MG STUDIO", "ALFEMA")
     ),
 )
 simple(
