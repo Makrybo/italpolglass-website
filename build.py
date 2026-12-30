@@ -381,7 +381,7 @@ def page(key, title, desc, body):
         f"""<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {seo_head(key, title, desc)}
-<link rel="stylesheet" href="style.css?v={ {'katalogi': 'katalogi', 'uzywane': 'uzywane-oferty'}.get(key, 'menu-producenci') }"><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="style.css?v={ {'index': 'wybrane-maszyny', 'katalogi': 'katalogi', 'uzywane': 'uzywane-oferty'}.get(key, 'menu-producenci') }"><script defer src="app.js"></script></head>
 <body><header>
 <div class="top site-tagline"><a href="firma.html" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
 <div class="wrap bar"><div class="header-brand">{logo}<span class="header-signature">Jarosław Strejczek</span></div>
@@ -464,6 +464,24 @@ featured_machines = [
     products_by_slug[key]
     for key in ("bovone-elb-14-45", "rcn-lammy-system-4", "skillglass-skill-e-d")
 ]
+featured_supplementary = [
+    ("mazzaroppi", "TP Advanced", "Hartowanie szkła", "Piec do hartowania płaskich tafli w większych formatach."),
+    ("maroso", "Autoklaw do szkła", "Laminowanie szkła", "Komora ciśnieniowa do laminowania szkła płaskiego, giętego i specjalnego."),
+    ("lovati", "BEM", "Obróbka CNC", "Centrum CNC do obróbki krawędzi szkła kształtowego."),
+]
+
+
+def featured_supplementary_card(key, model, technology, summary):
+    label, _, _, _, groups = supplementary_brands[key]
+    image, alt = groups[0][3:5]
+    return (
+        f'<a class="card" href="{key}.html"><div class="photo"><strong>{escape(label)}</strong>'
+        f'<img loading="lazy" src="{escape(image)}" alt="{escape(alt)}"></div>'
+        f'<div><small>{escape(label)} · {escape(technology)}</small>'
+        f'<h3>{escape(model)} →</h3>{escape(summary)}</div></a>'
+    )
+
+
 media = []
 for key, caption, description in slides:
     machine = products_by_slug[key]
@@ -502,7 +520,7 @@ page(
 <button class="pause" aria-label="Wstrzymaj pokaz"></button>
 <b>01</b><progress aria-label="Numer slajdu" value="1" max="{len(media)}"></progress>{len(media):02}
 <a href="bovone.html">{slides[0][1]} →</a></div></div></section>
-<section class="wrap"><small>Oferta ITALPOL GLASS</small><div class="row"><h2>Producenci</h2>{link('maszyny.html','Wyszukaj maszynę →')}</div><div class="makers">"""
+<section class="wrap"><small>Oferta ITALPOL GLASS</small><div class="row"><h2>Główni producenci</h2>{link('maszyny.html','Wyszukaj maszynę →')}</div><div class="makers">"""
     + "".join(
         f'<a href="{b}.html"><small>0{i+1} /</small><h3>{v} →</h3>{d}</a>'
         for i, ((b, v), d) in enumerate(
@@ -516,9 +534,16 @@ page(
             )
         )
     )
-    + "</div><h2>Wybrane maszyny</h2>"
-    + grid(featured_machines)
-    + "</section>",
+    + '</div><div class="row"><h2>Wybrane maszyny</h2>'
+    + link("maszyny.html", "Porównaj modele →")
+    + '</div><p>Przykłady z oferty głównych producentów oraz marek uzupełniających.</p>'
+    + '<div class="grid featured-grid">'
+    + "".join(map(card, featured_machines))
+    + "".join(featured_supplementary_card(*entry) for entry in featured_supplementary)
+    + '</div><aside class="featured-contact"><div><h3>Dobierz maszynę do produkcji</h3>'
+    + '<p>Podaj format i grubość szkła oraz rodzaj obróbki. Jarosław Strejczek pomoże dobrać rozwiązanie.</p></div>'
+    + link("firma.html", "Zobacz, jak pomagam →", "btn")
+    + '</aside></section>',
 )
 page(
     "maszyny",
