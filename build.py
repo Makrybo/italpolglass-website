@@ -728,7 +728,6 @@ page(
   <div class="service-photos service-workshop-photo">
     <figure>
       <img src="makrybo-warsztat-profesjonalny.webp" alt="Przedstawiciele MAKRYBO i ITALPOL przy maszynach do obróbki szkła" width="1448" height="1086" loading="lazy">
-      <figcaption>Warsztat MAKRYBO – zdjęcie z retuszem tła</figcaption>
     </figure>
   </div>
   <h2>Jak zgłosić maszynę do serwisu?</h2>
