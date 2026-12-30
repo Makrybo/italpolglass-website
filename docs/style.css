@@ -257,7 +257,9 @@ footer .wrap{display:grid}
 .hero:has(.service-slide:not([hidden])) .wrap{padding-top:calc(100vw / 10.3 + clamp(24px,2.5vw,42px))}
 .hero:has(.service-slide:not([hidden])) h1{margin-top:0}
 .slide.service-slide[hidden]{display:none}
-.service-logo-strip{width:100%;aspect-ratio:10.3/1;overflow:hidden}
+.service-logo-strip{position:relative;width:100%;aspect-ratio:10.3/1;overflow:hidden}
+/* Cover the MAKRYBO registration mark in the slide artwork. */
+.service-logo-strip::after{content:"";position:absolute;left:68.75%;top:13.6%;width:1.55%;height:16%;background:#fdfdfe;pointer-events:none}
 .service-logo-strip img{display:block;width:100%;height:auto}
 .service-original-photo{
   width:66%;
