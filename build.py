@@ -3,7 +3,7 @@
 import json, re
 from pathlib import Path
 from html import escape
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 
 out = Path("docs")
 products = json.loads(Path("data/pl/products.json").read_text())
@@ -302,30 +302,33 @@ bovone_overview = (
     "Wybierz technologię według operacji w zakładzie. Przy każdej grupie "
     "znajdziesz modele lub rodziny urządzeń oraz link do oferty producenta."
 )
-def bovone_guide(groups):
+def technology_guide(
+    groups, brand="BOVONE", model_base="https://bovone.com/",
+    image_base="https://bovone.com/wp-content/uploads/",
+):
     sections = []
     for title, (image_path, image_alt), summary, sources, models in groups:
         model_links = [
-            f"<li>{link('https://bovone.com/' + path, escape(name))}</li>"
+            f"<li>{link(urljoin(model_base, path), escape(name))}</li>"
             for name, path in models
         ]
-        source_labels = ["Oferta BOVONE ↗"] if len(sources) == 1 else ["Linie BOVONE ↗", "Piece BOVONE ↗"]
+        source_labels = [f"Oferta {brand} ↗"] if len(sources) == 1 else ["Linie BOVONE ↗", "Piece BOVONE ↗"]
         source_links = " · ".join(link(url, label) for url, label in zip(sources, source_labels))
         sections.append(
             f'<article class="bovone-group"><div><h2>{title}</h2>'
-            f'<img class="bovone-thumb" src="https://bovone.com/wp-content/uploads/{image_path}" '
+            f'<img class="bovone-thumb" src="{escape(urljoin(image_base, image_path))}" '
             f'alt="{escape(image_alt)}" width="160" height="90" loading="lazy"></div>'
             f'<div><p>{summary}</p>'
             f'<ul>{"".join(model_links)}</ul><div class="bovone-source">{source_links}</div></div></article>'
         )
-    return '<section class="wrap bovone-guide" aria-label="Technologie BOVONE">' + "".join(sections) + "</section>"
+    return f'<section class="wrap bovone-guide" aria-label="Technologie {brand}">' + "".join(sections) + "</section>"
 
 
 page(
     "bovone",
     "BOVONE Szkło",
     bovone_overview,
-    intro("BOVONE Szkło", bovone_overview) + bovone_guide(bovone_groups),
+    intro("BOVONE Szkło", bovone_overview) + technology_guide(bovone_groups),
 )
 stone_groups = [
     (
@@ -369,7 +372,7 @@ page(
     + '<div class="wrap bovone-source">'
     + link("https://bovone.com/stone-division", "Pełna oferta BOVONE Stone Division ↗")
     + "</div>"
-    + bovone_guide(stone_groups),
+    + technology_guide(stone_groups),
 )
 page(
     "bovone-serwis",
@@ -395,37 +398,77 @@ page(
 </section>
 """,
 )
-descriptions = [
-    "Porównaj piece z workami próżniowymi i technologię bezworkową POWERLAM. Osobne grupy urządzeń służą do gięcia i hartowania chemicznego.",
-    "Wybierz główną operację na tafli. Centra E-D łączą obróbkę krawędzi z wierceniem i frezowaniem. Poniżej znajdziesz porównanie dziesięciu modeli.",
+rcn_overview = (
+    "Porównaj piece z workami próżniowymi i technologię bezworkową POWERLAM. "
+    "Osobne grupy urządzeń służą do gięcia i hartowania chemicznego."
+)
+page(
+    "rcn",
+    brands["rcn"],
+    rcn_overview,
+    intro(brands["rcn"], rcn_overview)
+    + '<section class="wrap">'
+    + filters([p for p in products if p["brand"] == "rcn"])
+    + "</section>",
+)
+
+skill_catalog = "https://www.skillglassmachinery.com/macchinari/"
+skill_products = {p["name"]: p for p in products if p["brand"] == "skillglass"}
+skill_families = [
+    (
+        "Pionowe centra obróbcze CNC",
+        "Centra E-D łączą obróbkę krawędzi z wierceniem i frezowaniem otworów oraz wycięć. Sprawdź tę grupę, jeśli jeden detal wymaga kilku operacji.",
+        ("SKILL E-D", "E-D 101"),
+    ),
+    (
+        "Wiercenie i wiercenie z frezowaniem",
+        "DRILL 1600 służy do wiercenia. Wersje FF umożliwiają także frezowanie wycięć, na przykład pod okucia.",
+        ("DRILL 101FF", "DRILL 1600", "DRILL 1600FF"),
+    ),
+    (
+        "Frezowanie pionowe CNC",
+        "MILL 1600 służy do wykonywania wycięć i obróbki wewnętrznej tafli. Obsługuje również wiercenie za pomocą odpowiednich narzędzi.",
+        ("MILL 1600",),
+    ),
+    (
+        "Zatępianie i obróbka krawędzi",
+        "Rodzina SFILL obejmuje urządzenia do zatępiania oraz konfiguracje do szlifowania i polerowania. Zakres operacji zależy od wersji i wyposażenia.",
+        ("SKILL SFILL", "SFILL 101", "SFILL 101ML"),
+    ),
+    (
+        "Mycie i suszenie szkła",
+        "SKILL WASH myje i suszy tafle szkła w pionie. Sprawdź warianty wyposażenia na karcie producenta.",
+        ("SKILL WASH",),
+    ),
 ]
-for (b, v), desc in zip(list(brands.items())[1:], descriptions):
-    items = [p for p in products if p["brand"] == b]
-    extra = ""
-    if b == "skillglass":
-        extra = (
-            "<h2>Porównanie SKILLGLASS</h2><table><tr><th>Model</th><th>Główna funkcja</th></tr>"
-            + "".join(
-                "<tr><td>"
-                + link(slug(p) + ".html", p["name"])
-                + "</td><td>"
-                + p["group"]
-                + "</td></tr>"
-                for p in items
-            )
-            + "</table>"
-            + link(mak, "Zestawienie źródłowe MAKRYBO →")
+skill_groups = []
+for title, summary, names in skill_families:
+    first = skill_products[names[0]]
+    models = [
+        (
+            name,
+            skill_products["SFILL 101"]["source"]
+            if name == "SFILL 101ML"
+            else skill_products[name]["source"],
         )
-    page(
-        b,
-        v,
-        desc,
-        intro(v, desc)
-        + '<section class="wrap">'
-        + extra
-        + filters(items)
-        + "</section>",
-    )
+        for name in names
+    ]
+    skill_groups.append((title, (first["image"], first["name"]), summary, [], models))
+
+skill_overview = (
+    "Pionowe maszyny do szkła według operacji. Linki prowadzą do kart modeli "
+    "lub rodzin maszyn SKILLGLASS."
+)
+page(
+    "skillglass",
+    brands["skillglass"],
+    skill_overview,
+    intro(brands["skillglass"], skill_overview)
+    + '<div class="wrap bovone-source">'
+    + link(skill_catalog, "Pełna oferta maszyn SKILLGLASS ↗")
+    + "</div>"
+    + technology_guide(skill_groups, brand="SKILLGLASS"),
+)
 pdfs = {}
 for p in products:
     b = p["brand"]
