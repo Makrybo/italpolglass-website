@@ -548,7 +548,7 @@ simple(
 )
 about_intro = (
     "ITALPOL GLASS reprezentuje w Polsce włoskich producentów maszyn do obróbki szkła. "
-    "Jarosław Strejczyk pomaga klientom przejść od wyboru technologii do rozmów z producentem."
+    "Pomagam klientom przejść od wyboru technologii do rozmów z producentem."
 )
 page(
     "firma",
