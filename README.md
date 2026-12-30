@@ -15,6 +15,13 @@ Przy działającym serwerze lokalnym zainstaluj Playwright przez `python3 -m pip
 
 Po akceptacji i scaleniu wybierz GitHub Settings → Pages → Deploy from a branch → main → /docs. Nie ustawiaj domeny własnej. Na innym hostingu skopiuj zawartość docs. Demo ma noindex na każdej stronie. To nie jest kontrola dostępu. Dopiero po zgodzie na indeksację usuń blokadę i oznaczenia demo w generatorze, dodaj adresy kanoniczne i mapę strony dla zatwierdzonego adresu, przebuduj i zaktualizuj testy.
 
+## SEO i indeksacja
+
+- Tytuły i opisy najważniejszych podstron są w słowniku `seo_pages` w `build.py`. Karty modeli korzystają z nazw i opisów w `data/pl/products.json`. Każdej podstronie przypisz własny temat, np. krawędziarki i fazowarki dla BOVONE Szkło, laminowanie dla RCN, pionowe CNC dla SKILLGLASS i naprawy dla strony MAKRYBO.
+- Demo ma metadane Open Graph dla podglądów udostępnianych linków i dane `Organization` na stronie głównej. Adresy demo służą podglądom. Mapa witryny i adresy kanoniczne zostaną przygotowane dla docelowego publicznego adresu.
+- Po zatwierdzeniu adresu i zgody na indeksowanie ustaw docelowe adresy w Open Graph, danych strukturalnych i linkach kanonicznych. Kieruj wszystkie linki do strony głównej na jeden wybrany adres. Jeśli hosting na to pozwala, przekieruj drugi wariant jej adresu.
+- W wersji docelowej usuń `noindex` oraz etykietę demonstracyjną. Opublikuj `sitemap.xml` z kanonicznymi adresami stron, które zwracają HTTP 200 i mają być indeksowane. Zachowaj `noindex` w demo. Po weryfikacji docelowej usługi w Google Search Console zgłoś mapę, sprawdź adres strony głównej i przejrzyj raport indeksowania.
+
 ## Źródła i prawa
 
 - [BOVONE](https://bovone.com/molatrici-rettilinee-per-finiture-vetro) i [fazowarki](https://bovone.com/bisellatrici-rettilinee-vetro) oraz aktualne karty producenta mają pierwszeństwo przed archiwum.

@@ -290,6 +290,68 @@ supplementary_brands = {
 }
 
 
+# Public demo URL used only for share previews, not for canonical indexing.
+demo_url = "https://makrybo.github.io/italpolglass-website/"
+
+seo_pages = {
+    "index": ("Maszyny do obróbki szkła", "Włoskie maszyny do obróbki szkła dla polskich zakładów. Poznaj krawędziarki, fazowarki, piece do laminowania oraz centra CNC BOVONE, RCN i SKILLGLASS."),
+    "bovone": ("BOVONE – krawędziarki i fazowarki do szkła", "Krawędziarki ELB, fazowarki, linie do laminowania i robotyzacji oraz myjki do szkła BOVONE. Porównaj technologie i przejdź do katalogu producenta."),
+    "bovone-kamien": ("BOVONE – maszyny do obróbki kamienia", "Krawędziarki, systemy robotyczne i narzędzia BOVONE do obróbki płyt kamiennych i ceramicznych. Zobacz zakres oferty Stone Division."),
+    "bovone-serwis": ("Serwis BOVONE w Polsce – MAKRYBO", "MAKRYBO wykonuje naprawy gwarancyjne i pogwarancyjne maszyn BOVONE oraz instaluje nowe krawędziarki i fazowarki w Polsce. Zobacz zakres usług i kontakt."),
+    "rcn": ("RCN SOLUTIONS – piece do laminowania szkła", "Poznaj piece i linie RCN SOLUTIONS do laminowania szkła, w tym LAMMY SYSTEM, POWERLAM i SMART LINE, oraz technologie gięcia i hartowania chemicznego."),
+    "skillglass": ("SKILLGLASS – maszyny CNC do szkła", "Porównaj pionowe maszyny CNC SKILLGLASS do wiercenia, frezowania i obróbki krawędzi szkła. Zobacz serie E-D, DRILL, MILL, SFILL i WASH."),
+    "mazzaroppi": ("Mazzaroppi – piece do hartowania szkła", "Piece Mazzaroppi do hartowania i gięcia szkła, laminowania EVA oraz testów Heat Soak. Zobacz serie TP, TC, LM i HST oraz ofertę producenta."),
+    "maroso": ("Maroso – autoklawy do laminowania szkła", "Autoklawy Maroso do laminowania szkła płaskiego, giętego i specjalnego. Poznaj instalacje na zamówienie oraz systemy kontroli cyklu."),
+    "lovati": ("Lovati – centra CNC do szkła kształtowego", "Maszyny Lovati do szkła kształtowego: centra CNC, wiercenie, frezowanie, szlifowanie i fazowanie. Zobacz przykładowe modele i ofertę producenta."),
+    "maszyny": ("Katalog maszyn do szkła – wyszukiwarka", "Znajdź maszynę do obróbki szkła według producenta lub technologii. Porównaj modele BOVONE, RCN SOLUTIONS i SKILLGLASS."),
+    "uzywane": ("Używane krawędziarki BOVONE ELB 10 i ELB 10/45", "Zobacz używane krawędziarki BOVONE ELB 10 i ELB 10/45 z ogłoszeń MAKRYBO. Sprawdź zdjęcia, ceny z ogłoszeń i zapytaj o dostępność."),
+    "katalogi": ("Katalogi PDF maszyn do obróbki szkła", "Katalog BOVONE Glass, prospekty modeli SKILLGLASS oraz dokumentacja online RCN SOLUTIONS, Mazzaroppi, Maroso i Lovati."),
+    "firma": ("Jarosław Strejczek – o firmie", "Jarosław Strejczek pomaga polskim zakładom dobrać włoskie maszyny do obróbki szkła oraz poznać technologie i ofertę producentów."),
+    "kontakt": ("Kontakt – Jarosław Strejczek", "Kontakt do ITALPOL GLASS w sprawie włoskich maszyn do obróbki szkła. Jarosław Strejczek, Cesena. Telefon w Polsce: +48 608 119 225."),
+}
+
+
+def seo_head(key, title, description):
+    title, description = seo_pages.get(key, (title, description))
+    full_title = f"{title} | ITALPOL GLASS"
+    page_url = urljoin(demo_url, f"{key}.html")
+    image_url = urljoin(demo_url, "italpol.webp")
+    tags = [
+        f"<title>{escape(full_title)}</title>",
+        f'<meta name="description" content="{escape(description)}">',
+        '<meta name="robots" content="noindex,nofollow,noarchive">',
+    ]
+    open_graph = {
+        "type": "website",
+        "locale": "pl_PL",
+        "site_name": "ITALPOL GLASS",
+        "title": full_title,
+        "description": description,
+        "url": page_url,
+        "image": image_url,
+        "image:alt": "Logo ITALPOL GLASS",
+    }
+    tags.extend(
+        f'<meta property="og:{name}" content="{escape(value)}">'
+        for name, value in open_graph.items()
+    )
+    if key == "index":
+        organization = {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "ITALPOL GLASS",
+            "url": page_url,
+            "logo": image_url,
+            "address": {"@type": "PostalAddress", "addressLocality": "Cesena", "addressCountry": "IT"},
+            "contactPoint": [
+                {"@type": "ContactPoint", "telephone": "+48 608 119 225", "areaServed": "PL", "contactType": "sales"},
+                {"@type": "ContactPoint", "telephone": "+39 335 562 2250", "contactType": "sales"},
+            ],
+        }
+        tags.append(f'<script type="application/ld+json">{json.dumps(organization, ensure_ascii=False)}</script>')
+    return "\n".join(tags)
+
+
 def page(key, title, desc, body):
     def nav_link(route, label):
         current = ' aria-current="page"' if key == route else ""
@@ -318,8 +380,8 @@ def page(key, title, desc, body):
     (out / (key + ".html")).write_text(
         f"""<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | ITALPOL GLASS</title><meta name="description" content="{escape(desc)}">
-<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css?v={ {'katalogi': 'katalogi', 'uzywane': 'uzywane-oferty'}.get(key, 'menu-producenci') }"><script defer src="app.js"></script></head>
+{seo_head(key, title, desc)}
+<link rel="stylesheet" href="style.css?v={ {'katalogi': 'katalogi', 'uzywane': 'uzywane-oferty'}.get(key, 'menu-producenci') }"><script defer src="app.js"></script></head>
 <body><header>
 <div class="top site-tagline"><a href="firma.html" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
 <div class="wrap bar"><div class="header-brand">{logo}<span class="header-signature">Jarosław Strejczek</span></div>
@@ -726,7 +788,7 @@ page(
 pdfs = {brand: {} for brand in brands}
 for p in products:
     b = p["brand"]
-    title = brands[b] + " " + p["name"]
+    title = p["name"] if p["name"].startswith(brands[b] + " ") else f'{brands[b]} {p["name"]}'
     resources = link(p["source"], "Źródło danych →")
     if p["group"]:
         resources += " " + link(mak, "Porównanie MAKRYBO →")
