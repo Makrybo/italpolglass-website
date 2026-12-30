@@ -68,9 +68,9 @@ def page(key, title, desc, body):
 
     menu = (
         nav_link("index", "Start")
-        + nav_group("BOVONE", [("bovone", "Szkło"), ("bovone-kamien", "Kamień"), ("bovone-serwis", "Serwis BOVONE w Polsce")])
-        + nav_link("rcn", "RCN")
-        + nav_link("skillglass", "SKILLGLASS")
+        + nav_group('<span class="menu-brand menu-brand-bovone">BOVONE</span>', [("bovone", "Szkło"), ("bovone-kamien", "Kamień"), ("bovone-serwis", "Serwis BOVONE w Polsce")])
+        + nav_link("rcn", '<span class="menu-brand menu-brand-rcn">RCN</span>')
+        + nav_link("skillglass", '<span class="menu-brand menu-brand-skillglass">SKILLGLASS</span>')
         + nav_group("Oferta", [(route, nav[route]) for route in ("pozostali", "uzywane", "katalogi")])
         + nav_link("firma", "O firmie")
         + '<a class="search" href="maszyny.html" aria-label="Wyszukaj maszyny"></a>'

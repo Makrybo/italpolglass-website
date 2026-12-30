@@ -269,3 +269,22 @@ footer .wrap{display:grid}
   .hero:has(.service-slide:not([hidden])) .controls{position:absolute;inset:auto 0 20px}
   .hero:has(.service-slide:not([hidden])) :is(a,button){pointer-events:auto}
 }
+
+#menu .menu-brand{font-size:1.04em;line-height:1}
+#menu .menu-brand-bovone{
+  font-family:"Arial Black",Arial,sans-serif;
+  font-weight:900;
+  font-style:italic;
+  letter-spacing:-.035em;
+}
+#menu .menu-brand-rcn{
+  font-family:Verdana,Arial,sans-serif;
+  font-weight:800;
+  letter-spacing:.11em;
+}
+#menu .menu-brand-skillglass{
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-style:italic;
+  font-weight:700;
+  letter-spacing:.025em;
+}
