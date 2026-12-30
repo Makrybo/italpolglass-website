@@ -319,7 +319,7 @@ def page(key, title, desc, body):
         f"""<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | ITALPOL GLASS</title><meta name="description" content="{escape(desc)}">
-<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css?v={'katalogi' if key in ('katalogi', 'uzywane') else 'menu-producenci'}"><script defer src="app.js"></script></head>
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css?v={ {'katalogi': 'katalogi', 'uzywane': 'uzywane-oferty'}.get(key, 'menu-producenci') }"><script defer src="app.js"></script></head>
 <body><header>
 <div class="top site-tagline"><a href="firma.html" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
 <div class="wrap bar"><div class="header-brand">{logo}<span class="header-signature">Jarosław Strejczek</span></div>
@@ -866,21 +866,38 @@ simple(
     ),
 )
 used_intro = "Używane krawędziarki BOVONE z oferty MAKRYBO. Zapytaj o dostępność konkretnego egzemplarza."
-used_models = ("BOVONE ELB 10", "BOVONE ELB 10/45")
+used_models = [
+    (
+        "BOVONE ELB 10", "300 000 zł", "bovone-elb-10-makrybo.webp",
+        "pfbid0aGDiuPAxmqFERy6kWjhSLrLBXW5ATakPk5whrpcukT7d9StagVCFGifoP1uEtEuDl",
+        "W cenie komplet nowych tarcz, roczna gwarancja, transport, uruchomienie i szkolenie.",
+        "Przedłużony wjazd i wyjazd, podwyższona konstrukcja, szczotki na przednich i tylnych klepkach oraz sprzęgło przenośnika wjazdowego. Tylny pas jest nowy, przedni pochodzi z 2023 r. Według ogłoszenia przebieg wynosi poniżej 500 000 m, a zużyte i uszkodzone elementy zostały wymienione.",
+    ),
+    (
+        "BOVONE ELB 10/45", "61 000 EUR", "bovone-elb-10-45-makrybo.webp",
+        "pfbid0Kh9mKuPoDGpEiJ2tuGqodyfxfP3m2Lu1stb7vYbqK3ZAdRd8xLWtHU9Y6FhiLBs2l",
+        "Krawędziarka z funkcją ukosowania po generalnym remoncie. Maszynę można przetestować w Gliwicach.",
+        "Wymieniono łożyska traków, przedni i tylny pas oraz nawrót. W ogłoszeniu podano możliwość dokupienia rocznej gwarancji.",
+    ),
+]
 used_cards = "".join(
-    f'<article class="catalog-card"><small>Krawędziarka do szkła</small><h2>{model}</h2>'
-    '<p>Dostępność do potwierdzenia. W zapytaniu poproś o rocznik, stan techniczny, wyposażenie i cenę.</p>'
+    f'<article class="catalog-card used-card"><h2>{model}</h2>'
+    f'<p class="used-price"><strong>{price}</strong> <span>· cena z ogłoszenia</span></p>'
+    f'<img src="{photo}" alt="{model} – zdjęcie egzemplarza z ogłoszenia MAKRYBO" loading="lazy">'
+    f'<p><strong>{summary}</strong></p><p>{details}</p>'
     + offer(f"{model} – maszyna używana")
-    + "</article>"
-    for model in used_models
+    + '<p class="links">' + link(f"https://www.facebook.com/makrybo/posts/{post}", "Ogłoszenie i zdjęcia MAKRYBO →")
+    + "</p></article>"
+    for model, price, photo, post, summary, details in used_models
 )
+
 page(
     "uzywane",
     nav["uzywane"],
     used_intro,
     intro(nav["uzywane"], used_intro)
     + '<section class="wrap catalog-library" aria-label="Używane maszyny BOVONE">'
-    + f'<div class="catalog-grid">{used_cards}</div>'
+    + f'<div class="catalog-grid used-grid">{used_cards}</div>'
     + '<p class="links">' + link("https://www.facebook.com/makrybo", "Profil MAKRYBO na Facebooku →") + "</p></section>",
 )
 about_intro = (

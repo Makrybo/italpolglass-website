@@ -367,3 +367,9 @@ footer .wrap{display:grid}
 .catalog-visual::after{transform:translateX(22%) rotate(18deg)}
 .catalog-visual span{z-index:1;transform:rotate(-5deg);background:linear-gradient(#971128 0 0) 28% 22%/48% 12% no-repeat,repeating-linear-gradient(#a15768 0 1px,transparent 1px 9px) center 70%/63% 46% no-repeat,#fff6f7;box-shadow:0 6px 18px #3a071d66}
 @media(max-width:680px){.catalog-visual{width:min(100%,280px);margin-top:8px}}
+
+.used-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.used-card img{display:block;width:100%;height:auto;max-height:300px;aspect-ratio:16/9;object-fit:contain;background:#f6f3f4;border-radius:4px}
+.used-price strong{color:#80132a;font-size:1.35rem}
+.used-price span{font-size:.85rem}
+@media(max-width:680px){.used-grid{grid-template-columns:1fr}}
