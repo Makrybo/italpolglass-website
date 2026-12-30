@@ -168,9 +168,9 @@ for key, caption, description in slides:
     )
 service_title = "Serwis BOVONE w Polsce"
 service_summary = "MAKRYBO serwisuje krawędziarki i fazowarki BOVONE w zakładach klientów oraz we własnym warsztacie."
-service_banner = "bovone-serwis.jpg"
+service_banner = "bovone-serwis-zasieg.jpg"
 media.append(
-    f'<img class="slide service-slide" src="{service_banner}" alt="MAKRYBO – serwis, diagnostyka, remonty i części do maszyn BOVONE" '
+    f'<img class="slide service-slide" src="{service_banner}" alt="MAKRYBO – serwis maszyn BOVONE w Polsce i krajach ościennych" '
     f'data-url="bovone-serwis.html" data-brand="BOVONE" data-title="{service_title}" '
     f'data-cta="Poznaj serwis BOVONE" data-description="{service_summary}" hidden>'
 )
@@ -376,7 +376,7 @@ page(
     + """
 <section class="wrap service-page">
   <h2>Naprawy i remonty maszyn BOVONE</h2>
-  <p>MAKRYBO przedstawia się jako rekomendowany serwis BOVONE w Polsce. Wykonuje naprawy gwarancyjne i pogwarancyjne maszyn BOVONE do obróbki szkła płaskiego. Zakres prac, dojazd i termin potwierdza po zapoznaniu się ze zgłoszeniem.</p>
+  <p>MAKRYBO przedstawia się jako rekomendowany serwis BOVONE w Polsce. Wykonuje naprawy gwarancyjne i pogwarancyjne maszyn BOVONE do obróbki szkła płaskiego. Realizuje zlecenia w Polsce i krajach ościennych. Zakres prac, dojazd i termin potwierdza po zapoznaniu się ze zgłoszeniem.</p>
   <ul>
     <li><strong>Instalacje nowych maszyn.</strong> MAKRYBO instaluje nowe fazowarki i krawędziarki BOVONE w zakładach w Polsce.</li>
     <li><strong>Diagnostyka i naprawy.</strong> Ustalenie przyczyny usterki oraz naprawy krawędziarek i fazowarek, również z dojazdem do zakładu.</li>
