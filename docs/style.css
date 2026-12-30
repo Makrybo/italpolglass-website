@@ -348,3 +348,22 @@ footer .wrap{display:grid}
 #menu .menu-brand-mazzaroppi,#menu .menu-brand-maroso,#menu .menu-brand-lovati{text-transform:uppercase}
 .supplementary-brand{scroll-margin-top:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
 .supplementary-brand:target{border-inline-start:3px solid #9e1028;padding-inline-start:16px}
+
+.catalog-library.wrap{padding-top:26px}
+.catalog-nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-bottom:26px}
+.catalog-nav a{border:1px solid var(--line);border-radius:4px;padding:8px 12px;color:#80132a}
+.catalog-nav a:hover,.catalog-nav a:focus-visible{background:#f8eaee}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:20px}
+.catalog-card{min-width:0;border:1px solid var(--line);border-top:4px solid #971128;border-radius:6px;padding:20px;scroll-margin-top:16px}
+.catalog-card:target{outline:2px solid #971128;outline-offset:3px}
+.catalog-card h2{font-size:clamp(20px,2vw,26px);margin:0}
+.catalog-card ul{list-style:none;padding:0;margin:0}
+.catalog-card li a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:#80132a;text-decoration:underline;text-underline-offset:3px}
+.catalog-format{flex:none;padding:2px 6px;border-radius:3px;background:#f8eaee;color:#80132a;font-size:.73rem}
+.catalog-visual{position:relative;display:grid;place-items:center;isolation:isolate;width:min(100%,365px);aspect-ratio:2/1;justify-self:center;overflow:hidden;border-radius:8px;background:linear-gradient(115deg,#740d24e8,#a61126b8),url(glass.svg) center/cover}
+.catalog-visual span,.catalog-visual::before,.catalog-visual::after{width:26%;aspect-ratio:3/4;border-radius:4px}
+.catalog-visual::before,.catalog-visual::after{content:"";position:absolute;background:#fff2;border:1px solid #fff9}
+.catalog-visual::before{transform:translateX(-22%) rotate(-18deg)}
+.catalog-visual::after{transform:translateX(22%) rotate(18deg)}
+.catalog-visual span{z-index:1;transform:rotate(-5deg);background:linear-gradient(#971128 0 0) 28% 22%/48% 12% no-repeat,repeating-linear-gradient(#a15768 0 1px,transparent 1px 9px) center 70%/63% 46% no-repeat,#fff6f7;box-shadow:0 6px 18px #3a071d66}
+@media(max-width:680px){.catalog-visual{width:min(100%,280px);margin-top:8px}}

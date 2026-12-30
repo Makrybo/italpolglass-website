@@ -319,7 +319,7 @@ def page(key, title, desc, body):
         f"""<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | ITALPOL GLASS</title><meta name="description" content="{escape(desc)}">
-<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css?v=menu-producenci"><script defer src="app.js"></script></head>
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="style.css?v={'katalogi' if key == 'katalogi' else 'menu-producenci'}"><script defer src="app.js"></script></head>
 <body><header>
 <div class="top site-tagline"><a href="firma.html" lang="en">BUSINESS PROMOTER IN THE GLASS INDUSTRY</a></div>
 <div class="wrap bar"><div class="header-brand">{logo}<span class="header-signature">Jarosław Strejczek</span></div>
@@ -723,7 +723,7 @@ page(
     + "</div>"
     + technology_guide(skill_groups, brand="SKILLGLASS"),
 )
-pdfs = {}
+pdfs = {brand: {} for brand in brands}
 for p in products:
     b = p["brand"]
     title = brands[b] + " " + p["name"]
@@ -731,7 +731,7 @@ for p in products:
     if p["group"]:
         resources += " " + link(mak, "Porównanie MAKRYBO →")
     if p["pdf"]:
-        pdfs[p["pdf"]] = (
+        pdfs[b][p["pdf"]] = (
             "BOVONE Glass"
             if b == "bovone"
             else (
@@ -743,7 +743,7 @@ for p in products:
         )
         resources += " " + link(p["pdf"], "Katalog PDF →")
     if p.get("manufacturer_pdf"):
-        pdfs[p["manufacturer_pdf"]] = p["name"] + " (producent)"
+        pdfs[b][p["manufacturer_pdf"]] = p["name"] + " (producent)"
         resources += " " + link(p["manufacturer_pdf"], "PDF producenta →")
     if p["video"]:
         resources += " " + link(p["video"], "▷ Film z pracy serii →")
@@ -765,11 +765,56 @@ def simple(key, desc, content):
     )
 
 
-simple(
+catalog_intro = "Katalogi PDF, prospekty modeli i dokumentacja online. Wybierz producenta, aby przejść do materiałów."
+catalog_groups = [
+    (
+        "bovone", "BOVONE",
+        "Katalog maszyn do szkła i oferta urządzeń do kamienia.",
+        [
+            ("BOVONE Szkło – katalog maszyn", url, "PDF")
+            for url in pdfs["bovone"]
+        ] + [("BOVONE Stone Division – oferta producenta", "https://bovone.com/stone-division", "Online")],
+    ),
+    (
+        "rcn", "RCN SOLUTIONS",
+        "Dokumentacja pieców i linii do laminowania oraz urządzeń do gięcia i hartowania chemicznego.",
+        [("Przegląd technologii i modele", "rcn.html", "Online")]
+        + [(p["name"], p["source"], "Online") for p in products if p["brand"] == "rcn"],
+    ),
+    (
+        "skillglass", "SKILLGLASS",
+        "Prospekty centrów CNC, wiertarek, frezarek i myjek.",
+        [(name, url, "PDF") for url, name in pdfs["skillglass"].items()],
+    ),
+    *[
+        (key, name, description, [("Oferta producenta", website, "Online")])
+        for key, (_, name, description, website, _) in supplementary_brands.items()
+    ],
+]
+
+catalog_navigation = "".join(
+    link(f"#katalog-{key}", name) for key, name, _, _ in catalog_groups
+)
+catalog_sections = "".join(
+    f'<article class="catalog-card" id="katalog-{key}"><h2>{name}</h2><p>{description}</p><ul>'
+    + "".join(
+        f'<li><a href="{escape(url, quote=True)}"><span>{escape(title)}</span>'
+        f'<span class="catalog-format">{kind}</span></a></li>'
+        for title, url, kind in entries
+    )
+    + "</ul></article>"
+    for key, name, description, entries in catalog_groups
+)
+page(
     "katalogi",
-    "Katalogi PDF otwierają się w serwisach producentów lub MAKRYBO. Dokumentację RCN znajdziesz na stronach poszczególnych urządzeń.",
-    "".join(link(u, v + " · PDF →") for u, v in pdfs.items())
-    + link("rcn.html", "Dokumentacja RCN →"),
+    nav["katalogi"],
+    catalog_intro,
+    '<section class="wrap intro intro-illustrated">'
+    f'<div class="intro-copy"><small>ITALPOL GLASS</small><h1>{nav["katalogi"]}</h1><p>{catalog_intro}</p></div>'
+    '<div class="catalog-visual" aria-hidden="true"><span></span></div></section>'
+    + '<section class="wrap catalog-library" aria-label="Materiały producentów">'
+    + f'<nav class="catalog-nav" aria-label="Producenci w katalogach">{catalog_navigation}</nav>'
+    + f'<div class="catalog-grid">{catalog_sections}</div></section>',
 )
 simple(
     "kontakt",
