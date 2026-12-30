@@ -222,11 +222,11 @@ footer .wrap{display:grid}
   background:linear-gradient(100deg,#530416,#730717 48%,#41080c);
 }
 .hero:has(.slide.service-slide:not([hidden]))::after{
-  background:linear-gradient(90deg,#530416f5,#730717d9 26%,#73071780 44%,transparent max(55%,calc(98% - 778px)));
+  background:linear-gradient(90deg,#530416f5,#730717d9 26%,#73071780 44%,transparent max(50%,calc(98% - 840px)));
 }
 .slide.service-slide{
   inset:0 2% 0 auto;
-  width:min(55%,960px);
+  width:min(62%,1080px);
   padding:0;
   object-fit:contain;
   object-position:center;
