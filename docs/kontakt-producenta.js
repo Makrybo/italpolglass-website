@@ -8,38 +8,74 @@
   const greeting = new Audio("jarek-strejczek-powitanie.mp3");
   greeting.preload = "none";
 
+  const greetingDayKey = "italpolglass-greeting-day";
+  const today = () => new Date().toDateString();
+  let playedDay = "";
+
+  function playedToday() {
+    try {
+      return playedDay === today() || localStorage.getItem(greetingDayKey) === today();
+    } catch {
+      return playedDay === today();
+    }
+  }
+
   function stopGreeting() {
     greeting.pause();
     greeting.currentTime = 0;
   }
 
-  greeting.addEventListener("play", () => { audio.textContent = "Zatrzymaj powitanie"; });
-  greeting.addEventListener("pause", () => { audio.textContent = "Odsłuchaj powitanie"; });
-  greeting.addEventListener("ended", () => { audio.textContent = "Odsłuchaj powitanie"; });
+  function updateAudioButton() {
+    audio.hidden = greeting.paused && playedToday();
+    audio.textContent = greeting.paused ? "Odsłuchaj powitanie" : "Zatrzymaj powitanie";
+  }
 
-  audio.hidden = false;
-  audio.addEventListener("click", async () => {
-    if (!greeting.paused) {
-      stopGreeting();
+  greeting.addEventListener("playing", () => {
+    if (playedToday()) {
+      // The sound may have started in a different tab while this one was loading.
+      if (playedDay !== today()) stopGreeting();
+      return;
+    }
+    playedDay = today();
+    try {
+      localStorage.setItem(greetingDayKey, playedDay);
+    } catch {
+      // Keep the limit for this page when browser storage is unavailable.
+    }
+    updateAudioButton();
+  });
+  greeting.addEventListener("pause", updateAudioButton);
+  greeting.addEventListener("ended", updateAudioButton);
+  window.addEventListener("storage", (event) => {
+    if (event.key === greetingDayKey) updateAudioButton();
+  });
+
+  async function playGreeting(userRequested) {
+    if (playedToday()) {
+      updateAudioButton();
       return;
     }
     try {
-      greeting.currentTime = 0;
       await greeting.play();
     } catch (error) {
-      if (error.name !== "AbortError") {
+      if (userRequested && error.name !== "AbortError") {
         status.textContent = "Nie udało się odtworzyć powitania.";
       }
+    }
+  }
+
+  audio.addEventListener("click", () => {
+    if (greeting.paused) {
+      playGreeting(true);
+    } else {
+      stopGreeting();
     }
   });
 
   window.setTimeout(() => {
     panel.hidden = false;
-    if (navigator.userActivation?.hasBeenActive) {
-      greeting.play().catch(() => {
-        // A browser can still require a direct click on the playback button.
-      });
-    }
+    updateAudioButton();
+    playGreeting(false);
   }, 5000);
 
   function closePanel() {
