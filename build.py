@@ -352,6 +352,39 @@ def seo_head(key, title, description):
     return "\n".join(tags)
 
 
+manufacturer_contact_labels = {
+    "bovone": "BOVONE Szkło",
+    "bovone-kamien": "BOVONE Kamień",
+    "rcn": brands["rcn"],
+    "skillglass": brands["skillglass"],
+    **{key: entry[0] for key, entry in supplementary_brands.items()},
+}
+
+
+def manufacturer_contact(label):
+    return f"""
+<link rel="stylesheet" href="kontakt-producenta.css">
+<script defer src="kontakt-producenta.js"></script>
+<aside id="manufacturer-contact" class="manufacturer-contact" aria-labelledby="manufacturer-contact-title" hidden>
+  <div class="manufacturer-contact-portrait">
+    <img src="jaroslaw-powitanie-obraczka.webp" alt="Jarosław Strejczek" width="598" height="800">
+  </div>
+  <div class="manufacturer-contact-panel">
+    <button class="manufacturer-contact-close" type="button" aria-label="Zamknij zaproszenie">×</button>
+    <p id="manufacturer-contact-title">Zapraszam do kontaktu</p>
+    <p>Potrzebujesz pomocy z ofertą {escape(label)}? Zostaw numer telefonu lub e-mail.</p>
+    <button class="manufacturer-contact-audio" type="button" hidden>Odsłuchaj powitanie</button>
+    <form data-manufacturer="{escape(label)}">
+      <label>Numer telefonu<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="254"></label>
+      <p class="manufacturer-contact-status" role="status"></p>
+      <button class="btn" type="submit">Otwórz wiadomość e-mail</button>
+    </form>
+  </div>
+</aside>
+"""
+
+
 def page(key, title, desc, body):
     def nav_link(route, label):
         current = ' aria-current="page"' if key == route else ""
@@ -377,6 +410,7 @@ def page(key, title, desc, body):
         + '<a class="search" href="maszyny.html" aria-label="Wyszukaj maszyny"></a>'
         + '<a class="nav-contact" href="kontakt.html">Kontakt</a>'
     )
+    invitation = manufacturer_contact(manufacturer_contact_labels[key]) if key in manufacturer_contact_labels else ""
     (out / (key + ".html")).write_text(
         f"""<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -392,7 +426,7 @@ def page(key, title, desc, body):
 <div class="nav-band">
 <button aria-controls="menu" aria-expanded="false" id="toggle">Menu <span aria-hidden="true">☰</span></button>
 <nav id="menu" class="wrap" aria-label="Menu główne">{menu}</nav></div></header>
-<main>{body}</main><footer><div class="wrap">{branding}<div>Jarosław Strejczek<br>Cesena, Włochy</div><div>{contact}</div><div>{link('maszyny.html','Wszystkie maszyny')}{link('zrodla.html','Źródła i materiały')}Wersja demonstracyjna</div></div></footer></body></html>"""
+<main>{body}</main><footer><div class="wrap">{branding}<div>Jarosław Strejczek<br>Cesena, Włochy</div><div>{contact}</div><div>{link('maszyny.html','Wszystkie maszyny')}{link('zrodla.html','Źródła i materiały')}Wersja demonstracyjna</div></div></footer>{invitation}</body></html>"""
     )
 
 
