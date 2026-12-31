@@ -934,7 +934,8 @@ def supplementary_guide(key):
 
 
 for key, (_, name, description, _, _) in supplementary_brands.items():
-    page(key, name, description, intro(name, description) + supplementary_guide(key))
+    illustration = (f"{key}-ikona.svg", 320, 160) if key in ("lovati", "maroso") else None
+    page(key, name, description, intro(name, description, illustration=illustration) + supplementary_guide(key))
 
 
 # Zachowujemy starsze adresy z kotwicami; menu prowadzi do zakładek marek.
