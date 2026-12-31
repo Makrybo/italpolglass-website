@@ -1,0 +1,455 @@
+[
+  {
+    "brand": "bovone",
+    "name": "ELB 14/45",
+    "technology": [
+      "Krawędziowanie"
+    ],
+    "description": "Szlifowanie i polerowanie krawędzi prostych oraz ukośnych. Regulowany kąt pozwala przygotować tafle do łączenia pod skosem.",
+    "specs": {
+      "Grubość szkła": "3–60 mm (opcja 90 mm)",
+      "Kąt": "0–45°",
+      "Moc": "39 kW",
+      "Masa": "6950 kg"
+    },
+    "source": "https://bovone.com/en/glass-straight-line-edging-machine-elb-14-45/",
+    "image": "https://bovone.com/wp-content/uploads/2024/08/ELB_14_45.jpg",
+    "pdf": "https://bovone.com/wp-content/uploads/2026/10/CatalogoGlass_2026.pdf",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "bovone",
+    "name": "ELB 12 100",
+    "technology": [
+      "Krawędziowanie"
+    ],
+    "description": "Krawędziarka do grubego szkła. Szlifuje i poleruje płaską krawędź oraz obrzeża.",
+    "specs": {
+      "Grubość szkła": "2–100 mm",
+      "Prędkość": "0,35–5,4 m/min",
+      "Moc": "35 kW",
+      "Masa": "5150 kg"
+    },
+    "source": "https://bovone.com/en/glass-straight-line-edging-machine-elb-12-100/",
+    "image": "https://bovone.com/wp-content/uploads/2024/08/ELB_12.jpg",
+    "pdf": "https://bovone.com/wp-content/uploads/2026/10/CatalogoGlass_2026.pdf",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "bovone",
+    "name": "471",
+    "technology": [
+      "Fazowanie"
+    ],
+    "description": "Fazowarka prostoliniowa z układem ściernic diamentowych i czterema tarczami filcowymi do polerowania fazy.",
+    "specs": {
+      "Grubość szkła": "3–25 mm",
+      "Prędkość": "0,35–5,4 m/min (opcja 10 m/min)",
+      "Moc": "28 kW",
+      "Masa": "4900 kg"
+    },
+    "source": "https://bovone.com/en/glass-straight-line-bevelling-machine-471/",
+    "image": "https://bovone.com/wp-content/uploads/2024/08/471.jpg",
+    "pdf": "https://bovone.com/wp-content/uploads/2026/10/CatalogoGlass_2026.pdf",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "bovone",
+    "name": "BRS",
+    "technology": [
+      "Robotyzacja"
+    ],
+    "description": "Roboty przenoszą tafle między krawędziarkami. Układ stanowisk zależy od liczby obrabianych boków i organizacji produkcji.",
+    "specs": {
+      "Transport": "Roboty przemysłowe",
+      "Integracja": "Krawędziarki w linii"
+    },
+    "source": "https://bovone.com/en/glass-integrated-robotic-system/",
+    "image": "https://bovone.com/wp-content/uploads/2024/11/Applicazioni-High-Load-024.jpg",
+    "pdf": "",
+    "video": "https://bovone.com/wp-content/uploads/2024/09/Bovone_sistema_robotico.mp4",
+    "group": ""
+  },
+  {
+    "brand": "bovone",
+    "name": "Linia do laminowania PVB",
+    "technology": [
+      "Laminowanie"
+    ],
+    "description": "Linia do składania tafli z folią PVB z możliwością śledzenia panelu w produkcji.",
+    "specs": {
+      "Grubość pakietu": "do 80 mm",
+      "Szerokości robocze": "1600, 2250, 2600 lub 3300 mm"
+    },
+    "source": "https://bovone.com/en/glass-laminating-line/",
+    "image": "https://bovone.com/wp-content/uploads/2024/11/prova-linea-min.png",
+    "pdf": "",
+    "video": "https://bovone.com/wp-content/uploads/2024/09/Compact-Laminating-Line-BOVONE-1.mp4",
+    "group": ""
+  },
+  {
+    "brand": "bovone",
+    "name": "BWM",
+    "technology": [
+      "Mycie"
+    ],
+    "description": "Pozioma myjka do mycia i suszenia płaskich tafli przed kolejnym etapem produkcji.",
+    "specs": {
+      "Szerokości robocze": "1600, 2300, 2600, 2850 lub 3300 mm",
+      "Orientacja": "Pozioma"
+    },
+    "source": "https://bovone.com/en/horizontal-washing-machines-bwm/",
+    "image": "https://bovone.com/wp-content/uploads/2024/08/macchina_BWM.jpg",
+    "pdf": "https://bovone.com/wp-content/uploads/2026/10/CatalogoGlass_2026.pdf",
+    "video": "https://bovone.com/wp-content/uploads/2024/08/BOVONE_BWMlow-1-2.mp4",
+    "group": ""
+  },
+  {
+    "brand": "bovone",
+    "name": "Linia do produkcji luster",
+    "technology": [
+      "Srebrzenie"
+    ],
+    "description": "Kolejne sekcje linii przygotowują powierzchnię szkła, nanoszą roztwory chemiczne i suszą taflę.",
+    "specs": {
+      "Proces": "Srebrzenie chemiczne",
+      "Produkt": "Lustra"
+    },
+    "source": "https://bovone.com/en/glass-silvering-lines/",
+    "image": "https://bovone.com/wp-content/uploads/2024/09/Carico-e-preparazione-lastra.jpg",
+    "pdf": "",
+    "video": "https://bovone.com/wp-content/uploads/2024/09/BOVONE-MIRROR-SILVERING-LINES.mp4",
+    "group": ""
+  },
+  {
+    "brand": "bovone",
+    "name": "BOVONE DIAMOND TOOLS",
+    "technology": [
+      "Narzędzia"
+    ],
+    "description": "Ściernice do szlifowania i polerowania szkła. Przy doborze podaj model maszyny i wymagany profil krawędzi.",
+    "specs": {
+      "Spoiwo ściernic diamentowych": "Metalowe lub żywiczne",
+      "Zastosowanie": "Krawędziarki i fazowarki"
+    },
+    "source": "https://bovone.com/en/glass-tools/",
+    "image": "https://bovone.com/wp-content/uploads/2024/09/glass-Cup-diamond-metal-bond-wheels-and-peripheral-541x313.jpg",
+    "pdf": "",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "rcn",
+    "name": "LAMMY SYSTEM 2 Modular",
+    "technology": [
+      "Laminowanie"
+    ],
+    "description": "Modułowy piec z workami próżniowymi Silikosoft i automatycznym chłodzeniem.",
+    "specs": {
+      "Grubość laminatu": "do 100 mm",
+      "Grzanie": "Promieniowanie i konwekcja"
+    },
+    "source": "https://www.rcnsolutions.it/lammy-system-2/",
+    "image": "https://www.rcnsolutions.it/wp-content/uploads/2024/07/02-LS2M-Forno.jpg",
+    "pdf": "",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "rcn",
+    "name": "LAMMY SYSTEM 4",
+    "technology": [
+      "Laminowanie"
+    ],
+    "description": "Każdy z czterech poziomów ma własną pompę próżniową. Procesem steruje jeden sterownik PLC.",
+    "specs": {
+      "Grubość laminatu": "do 100 mm",
+      "Pompy": "4",
+      "Panel dotykowy": "7″"
+    },
+    "source": "https://www.rcnsolutions.it/lammy-system-4/",
+    "image": "https://www.rcnsolutions.it/wp-content/uploads/2024/07/04-LS4-Forno.jpg",
+    "pdf": "",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "rcn",
+    "name": "POWERLAM",
+    "technology": [
+      "Laminowanie"
+    ],
+    "description": "Proces bez worka próżniowego. Komora otwiera się automatycznie za pomocą układu hydraulicznego.",
+    "specs": {
+      "Grubość laminatu": "do 45 mm",
+      "Grzanie": "Elektryczne, strefowe"
+    },
+    "source": "https://www.rcnsolutions.it/powerlam/",
+    "image": "https://www.rcnsolutions.it/wp-content/uploads/2024/07/Powerlam-2023.jpg",
+    "pdf": "",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "rcn",
+    "name": "SMART LINE",
+    "technology": [
+      "Laminowanie"
+    ],
+    "description": "Jednopoziomowy piec SMART XXL ma wysuwany wózek i dwie niezależne strefy grzania.",
+    "specs": {
+      "Wariant": "SMART XXL",
+      "Format użytkowy": "2200 × 3200 mm",
+      "Moc zainstalowana": "25 kW"
+    },
+    "source": "https://www.rcnsolutions.it/linea-smart/",
+    "image": "https://www.rcnsolutions.it/wp-content/uploads/2020/07/06-Smart-XXL-Forno-1030x686.jpg",
+    "pdf": "",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "rcn",
+    "name": "Piece do gięcia",
+    "technology": [
+      "Gięcie"
+    ],
+    "description": "Przy wyborze pieca określ promień gięcia i format tafli.",
+    "specs": {
+      "Proces": "Gięcie termiczne",
+      "Przykład": "Piec 360"
+    },
+    "source": "https://www.rcnsolutions.it/forni-curvatura/",
+    "image": "",
+    "pdf": "",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "rcn",
+    "name": "Seria CT",
+    "technology": [
+      "Hartowanie"
+    ],
+    "description": "Do doboru instalacji hartowania chemicznego potrzebne są rodzaj szkła, jego wymiary i wymagana wydajność.",
+    "specs": {
+      "Proces": "Hartowanie chemiczne",
+      "Modele": "CT80S, CT320, CT330/331, CT900/950"
+    },
+    "source": "https://www.rcnsolutions.it/tempra-chimica/",
+    "image": "",
+    "pdf": "",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "rcn",
+    "name": "REVA BF",
+    "technology": [
+      "Laminowanie"
+    ],
+    "description": "Materiał do laminowania szkła. W zapytaniu podaj budowę pakietu i zastosowanie gotowego elementu.",
+    "specs": {
+      "Typ": "Folia do laminowania"
+    },
+    "source": "https://www.rcnsolutions.it/reva-bf/",
+    "image": "",
+    "pdf": "",
+    "video": "",
+    "group": ""
+  },
+  {
+    "brand": "skillglass",
+    "name": "SKILL E-D",
+    "technology": [
+      "CNC",
+      "Krawędziowanie",
+      "Wiercenie",
+      "Frezowanie"
+    ],
+    "description": "Pionowe centrum łączy obróbkę krawędzi z wykonywaniem otworów i wycięć w taflach prostokątnych oraz kształtowych.",
+    "specs": {
+      "Transport": "Pasy podciśnieniowe",
+      "Ściernice": "Ø 150 mm"
+    },
+    "source": "https://www.skillglassmachinery.com/skill-e-d-centro-di-lavoro-verticale/",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/2021617_094938_73UGV7.jpg",
+    "pdf": "https://www.makrybo.pl/images/skillglass-prospekty/EN_250831_E-D_low.pdf",
+    "video": "https://www.youtube.com/watch?v=y1REEcHJ6Lw",
+    "group": "Pełna obróbka CNC",
+    "manufacturer_pdf": "https://www.skillglassmachinery.com/public/img/sotto_sotto_pagine/SKILL-E-D_IT-EN-DE.pdf"
+  },
+  {
+    "brand": "skillglass",
+    "name": "E-D 101",
+    "technology": [
+      "CNC",
+      "Krawędziowanie",
+      "Wiercenie",
+      "Frezowanie"
+    ],
+    "description": "Szlifowanie, polerowanie, wiercenie i frezowanie bez przenoszenia tafli między maszynami.",
+    "specs": {
+      "Układ": "Pionowy",
+      "Wiercenie": "Głowice przeciwległe"
+    },
+    "source": "https://www.skillglassmachinery.com/e-d-101-centro-di-lavoro-verticale/",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/2021614_110320_62TIU6.jpg",
+    "pdf": "https://www.makrybo.pl/images/skillglass-prospekty/EN_250831_E-D_low.pdf",
+    "video": "https://www.youtube.com/watch?v=y1REEcHJ6Lw",
+    "group": "Pełna obróbka CNC",
+    "manufacturer_pdf": "https://www.skillglassmachinery.com/public/img/sotto_sotto_pagine/E-D-101_IT-EN-DE.pdf"
+  },
+  {
+    "brand": "skillglass",
+    "name": "DRILL 101FF",
+    "technology": [
+      "Wiercenie",
+      "Frezowanie",
+      "CNC"
+    ],
+    "description": "Wykonuje otwory i frezowane wycięcia w szkle płaskim za pomocą dwóch przeciwległych elektrowrzecion.",
+    "specs": {
+      "Grubość szkła": "3–21 mm",
+      "Osie": "6"
+    },
+    "source": "https://www.skillglassmachinery.com/drill-101-foratrice-e-fresatrice-cnc/",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/2021426_170918_FD7GVO.jpg",
+    "pdf": "https://www.skillglassmachinery.com/public/img/sotto_sotto_pagine/DRILL-101FF_IT-EN-DE.pdf",
+    "video": "https://player.vimeo.com/video/298642040",
+    "group": "Wiercenie i frezowanie"
+  },
+  {
+    "brand": "skillglass",
+    "name": "DRILL 1600",
+    "technology": [
+      "Wiercenie",
+      "CNC"
+    ],
+    "description": "Dwustronne wiercenie i pogłębianie otworów w prostokątnych taflach.",
+    "specs": {
+      "Układ": "2 przeciwległe elektrowrzeciona",
+      "Sterowanie": "CNC"
+    },
+    "source": "https://www.skillglassmachinery.com/drill-1600-trapano-verticale/",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/2021330_122648_YVL2UN.jpg",
+    "pdf": "https://www.makrybo.pl/images/skillglass-prospekty/EN_250831_DRILL_low.pdf",
+    "video": "https://www.youtube.com/watch?v=OV4ZX_fpD-E",
+    "group": "Wiercenie"
+  },
+  {
+    "brand": "skillglass",
+    "name": "DRILL 1600FF",
+    "technology": [
+      "Wiercenie",
+      "Frezowanie",
+      "CNC"
+    ],
+    "description": "Wariant do wiercenia i frezowania wycięć pod okucia. Zakres narzędzi zależy od geometrii detalu.",
+    "specs": {
+      "Sterowanie": "CNC",
+      "Wiercenie": "Dwustronne"
+    },
+    "source": "https://www.skillglassmachinery.com/drill-1600-trapano-verticale/",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/2021330_122648_YVL2UN.jpg",
+    "pdf": "https://www.makrybo.pl/images/skillglass-prospekty/EN_250831_DRILL_low.pdf",
+    "video": "https://www.youtube.com/watch?v=OV4ZX_fpD-E",
+    "group": "Wiercenie i frezowanie",
+    "manufacturer_pdf": "https://www.skillglassmachinery.com/public/img/sotto_sotto_pagine/DRILL-1600FF_IT-EN-DE.pdf"
+  },
+  {
+    "brand": "skillglass",
+    "name": "MILL 1600",
+    "technology": [
+      "Frezowanie",
+      "Wiercenie",
+      "CNC"
+    ],
+    "description": "Frezowanie wycięć wewnętrznych i wiercenie narzędziami wielofunkcyjnymi w prostokątnych taflach.",
+    "specs": {
+      "Elektrowrzeciono": "4,4 kW",
+      "Programowanie": "CAD/CAM"
+    },
+    "source": "https://www.skillglassmachinery.com/mill-1600-fresatrice-automatica-cnc/",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/20241014_182256_VZK1Q6.jpg",
+    "pdf": "https://www.skillglassmachinery.com/public/img/sotto_sotto_pagine/2025326_151330_FB9JBK.pdf",
+    "video": "https://www.youtube.com/watch?v=oXNFnDCqTIQ",
+    "group": "Wiercenie i frezowanie"
+  },
+  {
+    "brand": "skillglass",
+    "name": "SKILL SFILL",
+    "technology": [
+      "Krawędziowanie",
+      "CNC"
+    ],
+    "description": "Dwie głowice obrabiają równolegle poziome boki tafli. Maszyna obsługuje również szkło kształtowe.",
+    "specs": {
+      "Grubość szkła": "3–21 mm",
+      "Osie CNC": "9"
+    },
+    "source": "https://www.skillglassmachinery.com/skill-sfill-molatrice-e-sfilettatrice/",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/2021617_100014_AZE4AI.jpg",
+    "pdf": "https://www.makrybo.pl/images/skillglass-prospekty/EN_250831_SFILL_low.pdf",
+    "video": "https://www.youtube.com/watch?v=_Ck7W8LSW34",
+    "group": "Zatępianie, szlifowanie i polerowanie",
+    "manufacturer_pdf": "https://www.skillglassmachinery.com/public/img/sotto_sotto_pagine/SKILL-SFILL_IT-EN-DE.pdf"
+  },
+  {
+    "brand": "skillglass",
+    "name": "SFILL 101",
+    "technology": [
+      "Krawędziowanie",
+      "CNC"
+    ],
+    "description": "Zatępianie ostrych krawędzi prostokątnych tafli przed kolejnymi etapami obróbki.",
+    "specs": {
+      "Grubość szkła": "3–21 mm",
+      "Osie CNC": "9"
+    },
+    "source": "https://www.skillglassmachinery.com/sfill-101-sfilettatrice-e-molatrice/",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/2021614_110453_UQHYQI.jpg",
+    "pdf": "https://www.makrybo.pl/images/skillglass-prospekty/EN_250831_SFILL_low.pdf",
+    "video": "https://www.youtube.com/watch?v=_Ck7W8LSW34",
+    "group": "Zatępianie krawędzi",
+    "manufacturer_pdf": "https://www.skillglassmachinery.com/public/img/sotto_sotto_pagine/2025326_145900_BFFKAJ.pdf"
+  },
+  {
+    "brand": "skillglass",
+    "name": "SFILL 101ML",
+    "technology": [
+      "Krawędziowanie",
+      "CNC"
+    ],
+    "description": "Wariant do pełniejszego wykończenia krawędzi. Parametry i wyposażenie wymagają potwierdzenia dla wersji ML.",
+    "specs": {
+      "Operacje": "Zatępianie, szlifowanie i polerowanie"
+    },
+    "source": "https://www.makrybo.pl/maszyny-skillglass",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/2021617_100014_AZE4AI.jpg",
+    "pdf": "https://www.makrybo.pl/images/skillglass-prospekty/EN_250831_SFILL_low.pdf",
+    "video": "https://www.youtube.com/watch?v=_Ck7W8LSW34",
+    "group": "Zatępianie, szlifowanie i polerowanie"
+  },
+  {
+    "brand": "skillglass",
+    "name": "SKILL WASH",
+    "technology": [
+      "Mycie"
+    ],
+    "description": "Pionowe mycie i suszenie szkła prostokątnego oraz kształtowego.",
+    "specs": {
+      "Grubość szkła": "4–30 mm",
+      "Szczotki": "4 (opcja 6)",
+      "Średnica szczotek": "180 mm"
+    },
+    "source": "https://www.skillglassmachinery.com/skill-wash-lavatrice-verticale/",
+    "image": "https://www.skillglassmachinery.com/public/img/pagine/20241014_175539_BRFWBJ.jpg",
+    "pdf": "https://www.skillglassmachinery.com/public/img/sotto_sotto_pagine/20241015_103215_0WN4WO.pdf",
+    "video": "",
+    "group": "Mycie szkła"
+  }
+]
