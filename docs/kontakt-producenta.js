@@ -5,25 +5,41 @@
   const form = panel.querySelector("form");
   const status = panel.querySelector('[role="status"]');
   const audio = panel.querySelector(".manufacturer-contact-audio");
-  const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const greeting = new Audio("jarek-strejczek-powitanie.mp3");
+  greeting.preload = "none";
 
-  function speak() {
-    const greeting = new SpeechSynthesisUtterance("Zapraszam do kontaktu.");
-    greeting.lang = "pl-PL";
-    const voice = speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("pl"));
-    if (voice) greeting.voice = voice;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(greeting);
+  function stopGreeting() {
+    greeting.pause();
+    greeting.currentTime = 0;
   }
 
-  if (canSpeak) {
-    audio.hidden = false;
-    audio.addEventListener("click", speak);
-  }
+  greeting.addEventListener("play", () => { audio.textContent = "Zatrzymaj powitanie"; });
+  greeting.addEventListener("pause", () => { audio.textContent = "Odsłuchaj powitanie"; });
+  greeting.addEventListener("ended", () => { audio.textContent = "Odsłuchaj powitanie"; });
+
+  audio.hidden = false;
+  audio.addEventListener("click", async () => {
+    if (!greeting.paused) {
+      stopGreeting();
+      return;
+    }
+    try {
+      greeting.currentTime = 0;
+      await greeting.play();
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        status.textContent = "Nie udało się odtworzyć powitania.";
+      }
+    }
+  });
 
   window.setTimeout(() => {
     panel.hidden = false;
-    if (canSpeak && navigator.userActivation?.hasBeenActive) speak();
+    if (navigator.userActivation?.hasBeenActive) {
+      greeting.play().catch(() => {
+        // A browser can still require a direct click on the playback button.
+      });
+    }
   }, 5000);
 
   function closePanel() {
@@ -31,7 +47,7 @@
       panel.previousElementSibling?.querySelector("a")?.focus({ preventScroll: true });
     }
     panel.hidden = true;
-    if (canSpeak) speechSynthesis.cancel();
+    stopGreeting();
   }
 
   panel.querySelector(".manufacturer-contact-close").addEventListener("click", closePanel);
