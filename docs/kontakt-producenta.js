@@ -124,7 +124,7 @@
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
         credentials: "omit",
         signal: controller.signal,
         body: JSON.stringify({ manufacturer: form.dataset.manufacturer, phone, email }),
