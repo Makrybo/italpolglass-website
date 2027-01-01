@@ -53,7 +53,7 @@ const code = fs.readFileSync("docs/kontakt-producenta.js", "utf8");
   assert.equal(button.disabled, true);
   await submit();
   assert.equal(requests.length, 1);
-  assert.equal(requests[0].url, "https://sklep.makrybo.pl/italpol-contact/index.php");
+  assert.equal(requests[0].url, "https://www.sklep.makrybo.pl/italpol-contact/");
   assert.equal(requests[0].options.method, "POST");
   assert.equal(requests[0].options.headers["Content-Type"], "text/plain;charset=UTF-8");
   assert.deepEqual(JSON.parse(requests[0].options.body), {

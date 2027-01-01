@@ -92,7 +92,7 @@
   });
 
   const submitButton = form.querySelector('button[type="submit"]');
-  const endpoint = "https://sklep.makrybo.pl/italpol-contact/index.php";
+  const endpoint = "https://www.sklep.makrybo.pl/italpol-contact/";
   let sending = false;
 
   form.addEventListener("input", () => {
