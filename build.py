@@ -364,7 +364,7 @@ manufacturer_contact_labels = {
 def manufacturer_contact(label):
     return f"""
 <link rel="stylesheet" href="kontakt-producenta.css">
-<script defer src="kontakt-producenta.js?v=wysylka-https-2"></script>
+<script defer src="kontakt-producenta.js?v=wysylka-https-3"></script>
 <aside id="manufacturer-contact" class="manufacturer-contact" aria-labelledby="manufacturer-contact-title" hidden>
   <div class="manufacturer-contact-portrait">
     <img src="jaroslaw-powitanie-obraczka.webp" alt="Jarosław Strejczek" width="598" height="800">
