@@ -55,6 +55,7 @@ const code = fs.readFileSync("docs/kontakt-producenta.js", "utf8");
   assert.equal(requests.length, 1);
   assert.equal(requests[0].url, "https://sklep.makrybo.pl/italpol-contact/index.php");
   assert.equal(requests[0].options.method, "POST");
+  assert.equal(requests[0].options.headers["Content-Type"], "text/plain;charset=UTF-8");
   assert.deepEqual(JSON.parse(requests[0].options.body), {
     manufacturer: "BOVONE Szkło", phone: "", email: "test@example.invalid"
   });
