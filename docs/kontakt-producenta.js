@@ -91,9 +91,16 @@
     if (event.key === "Escape") closePanel();
   });
 
-  form.addEventListener("input", () => { status.textContent = ""; });
-  form.addEventListener("submit", (event) => {
+  const submitButton = form.querySelector('button[type="submit"]');
+  const endpoint = "https://sklep.makrybo.pl/italpol-contact/index.php";
+  let sending = false;
+
+  form.addEventListener("input", () => {
+    if (!sending) status.textContent = "";
+  });
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
     const phone = form.elements.phone.value.trim();
     const email = form.elements.email.value.trim();
     if (!phone && !email) {
@@ -106,14 +113,37 @@
       form.elements.phone.focus();
       return;
     }
-    const subject = `Prośba o kontakt – ${form.dataset.manufacturer}`;
-    const body = [
-      "Dzień dobry, proszę o kontakt w sprawie oferty.",
-      `Producent: ${form.dataset.manufacturer}`,
-      phone && `Telefon: ${phone}`,
-      email && `E-mail: ${email}`,
-    ].filter(Boolean).join("\r\n");
-    status.textContent = "Aby przekazać dane, wyślij wiadomość w swojej poczcie.";
-    window.location.href = `mailto:italpolglass@wp.eu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (!form.reportValidity()) return;
+
+    sending = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Wysyłanie…";
+    status.textContent = "Przesyłanie zgłoszenia…";
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "omit",
+        signal: controller.signal,
+        body: JSON.stringify({ manufacturer: form.dataset.manufacturer, phone, email }),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) {
+        status.textContent = typeof result.message === "string" && result.message
+          ? result.message : "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.";
+        return;
+      }
+      form.reset();
+      status.textContent = "Dziękuję za kontakt. Zgłoszenie zostało przyjęte do wysłania.";
+    } catch {
+      status.textContent = "Nie udało się potwierdzić wysyłki. Przed ponowną próbą odczekaj chwilę.";
+    } finally {
+      window.clearTimeout(timeout);
+      sending = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "Wyślij";
+    }
   });
 })();
