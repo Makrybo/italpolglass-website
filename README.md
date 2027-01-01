@@ -1,6 +1,6 @@
 # ITALPOL GLASS • demo PL
 
-Statyczna witryna. Do przeglądania wystarczy katalog `docs`. Uruchom z katalogu repozytorium polecenie `python3 -m http.server 8765 -d docs` i otwórz http://localhost:8765/. Zapytania otwierają program pocztowy. Strona nie zapisuje danych.
+Statyczna witryna. Do przeglądania wystarczy katalog `docs`. Uruchom z katalogu repozytorium polecenie `python3 -m http.server 8765 -d docs` i otwórz http://localhost:8765/. Okienko kontaktowe producenta przesyła zgłoszenie przez HTTPS do skryptu PHP na JChost. Pozostałe odnośniki e-mail otwierają program pocztowy. Strona statyczna nie zapisuje danych.
 
 ## Aktualizacja
 
@@ -28,3 +28,5 @@ Po akceptacji i scaleniu wybierz GitHub Settings → Pages → Deploy from a bra
 - [RCN](https://www.rcnsolutions.it/), [SKILLGLASS](https://www.skillglassmachinery.com/) oraz [MAKRYBO](https://www.makrybo.pl/maszyny-skillglass) dostarczają opisów, porównania funkcji i odsyłaczy do mediów. Tabela prezentuje główną operację. Materiały serii mogą przedstawiać inną konfigurację.
 - Dane kontaktowe, reprezentacja i lista uzupełniająca pochodzą z briefu oraz [archiwum](https://italpolglass.pl/home/). Pełne adresy są w JSON oraz w docs/zrodla.html.
 - Grafika glass.svg jest własna. Zdjęcia są osadzone zdalnie, pliki PDF i filmy są linkowane. Zewnętrzne serwery mogą otrzymać adres IP odwiedzającego. BOVONE okresowo wymaga CAPTCHA, a MAKRYBO zwracało HTTP 503. Przed publikacją potwierdź prawa do prezentacji zdjęć i zgodę na hosting lokalny, zastąp niestabilne adresy zatwierdzonymi plikami, sprawdź politykę prywatności i dostępność odnośników. Repozytorium nie udziela licencji do materiałów producentów.
+
+Test logiki okienka kontaktowego bez wysyłania prawdziwych wiadomości: `node test_contact.js` (Node.js 18+).
