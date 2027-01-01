@@ -364,7 +364,7 @@ manufacturer_contact_labels = {
 def manufacturer_contact(label):
     return f"""
 <link rel="stylesheet" href="kontakt-producenta.css">
-<script defer src="kontakt-producenta.js?v=powitanie-dzienne"></script>
+<script defer src="kontakt-producenta.js?v=wysylka-https"></script>
 <aside id="manufacturer-contact" class="manufacturer-contact" aria-labelledby="manufacturer-contact-title" hidden>
   <div class="manufacturer-contact-portrait">
     <img src="jaroslaw-powitanie-obraczka.webp" alt="Jarosław Strejczek" width="598" height="800">
@@ -378,7 +378,7 @@ def manufacturer_contact(label):
       <label>Numer telefonu<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
       <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="254"></label>
       <p class="manufacturer-contact-status" role="status"></p>
-      <button class="btn" type="submit">Otwórz wiadomość e-mail</button>
+      <button class="btn" type="submit">Wyślij</button>
     </form>
   </div>
 </aside>
